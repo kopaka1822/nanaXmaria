@@ -907,21 +907,42 @@ label scene_nana_window_fix_second_spell:
     nana "I'm sorry, Maria."
 
     scene black with dissolve
+    show nana idle mouth_frown brows_down iris_sad at nana_pos:
+        alpha 0.0
+
     "Nana slowly makes her way towards the chapel door."
 
-    nana "I suppose I could use the door this time..."
+    show nana:
+        alpha 1.0
+    nana "I suppose I will use the door this time..."
 
-    "A cold gust of wind blows through the chapel as she opens it. Rain pours down outside."
+    scene black
+    "A cold gust of wind blows through the chapel as she opens the door."
 
     "Nana steps outside and turns around one last time to look at Maria."
 
+    show nana idle mouth_frown brows_down at nana_pos:
+        zoom 1.5 yoffset 500
     nana "Goodbye, Maria."
 
     play sound "sfx/thunderstrike.ogg"
+    stop ambient
+    stop ambient2 # stop ambient sfx after thunder impact
+    scene black
+    show black as white:
+        matrixcolor BrightnessMatrix(1.0)
 
     "A blinding flash illuminates the chapel and its surroundings."
 
     "For a brief moment, everything disappears in the white light."
+
+    play ambient2 "sfx/rain.ogg" volume 0.8 fadein 4.0 #    continue ambient sfx from before
+    show nana_thunder1:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.6, 0.4)
+    show black as white:
+        linear 0.5 alpha 0.0
 
     "When the light fades, Nana is still standing outside."
 
@@ -929,8 +950,24 @@ label scene_nana_window_fix_second_spell:
 
     "She doesn't move."
 
+    play sound "sfx/thump.ogg"
+    hide nana_thunder1
+    show nana_thunder2:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.55, 0.5)
+    show nana_thunder_broom:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.55, 0.7)
     "Then, she collapses onto her knees."
 
+    play sound "sfx/plomp.ogg"
+    hide nana_thunder2
+    show nana_thunder3:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.45, 0.65)
     "And falls to the ground with a thud."
 
     maria "..."
@@ -939,6 +976,8 @@ label scene_nana_window_fix_second_spell:
 
     maria "Nana...?"
 
+    camera:
+        ease 0.5 zoom 1.1 xoffset -100 yoffset -100
     "Maria takes a hesitant step towards the door."
 
     "The acrid smell of burnt flesh drifts towards her."
@@ -946,37 +985,61 @@ label scene_nana_window_fix_second_spell:
     maria "What...?"
 
     # First bell ring
-    #play sound "sfx/bell.ogg"
-
+    play sound "sfx/gong.ogg"
     "A deep, resonant chime echoes through the chapel."
 
-    maria "..."
-
+    scene black
+    camera:
+        zoom 1.0 xoffset 0 yoffset 0
+    show maria idle brows_down mouth_frown iris_think  at maria_pos
     maria "The bell?"
 
+    show maria head_what
     maria "But... How is that possible?"
 
+    show maria iris_center
     maria "The chapel bell hasn't rung once in my entire lifetime!"
 
+    show maria head_neutral iris_sad
     maria "Grandfather always said the mechanism had been stuck for decades."
 
+    show maria iris_center
     maria "It never moved an inch whenever I tried to pull its rope."
 
     # Second bell ring
-    #play sound "sfx/bell.ogg"
-
+    play sound "sfx/gong.ogg"
+    show maria iris_think
     "Another chime."
     
+    scene black
+    show nana_thunder_broom:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.55, 0.7)
+    show nana_thunder3:
+        zoom 0.5
+        anchor (0.5, 0.5)
+        pos (0.45, 0.65)
+
     "Nana is lying on the ground, motionless."
 
     "Steam is still rising from her body."
 
+    "The chances of getting killed by lightning are low, but never zero."
+
+    "And in reality, almost 90\% of people who get struck survive the incident."
+
+    "This has been one unlucky day for Nana. And regrettably, her last."
+
     # Third bell ring
-    #play sound "sfx/bell.ogg"
+    play sound "sfx/gong.ogg"
 
     "The bell rings a third time."
 
-    "Everything goes black and Maria starts to feel dizzy."
+    show black as black2:
+        alpha 0.0
+        linear 4.0 alpha 1.0
+    "Everything fades to black and Maria starts feeling dizzy."
 
     maria "What is happening...?"
 

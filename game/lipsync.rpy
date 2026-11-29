@@ -214,6 +214,8 @@ init -20 python:
         if event == "show_done":
             if what.startswith("("): # ignore thought bubbles
                 return
+            if what == "...":
+                return
             current_speaker = name
             speaking_text = what
             speaking_index = 0

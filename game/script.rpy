@@ -39,10 +39,14 @@ transform window_pos:
     anchor (0.5, 0.5)
     ypos 0.45 xpos 0.5
 
+transform nana_fly_pos:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+
 ######################################################
 ## JUMP LABELS #######################################
 ######################################################
-default jump_label_maria1 = "nana_menu_potato_salad"
+default jump_label_maria1 = "maria_menu_potato_salad"
 default jump_label_maria2 = "scene_nana_onmyway_boulder2"
 default jump_label_maria3 = "scene_nana_onmyway_boulder3"
 default jump_label_maria4 = ""
@@ -128,8 +132,12 @@ label next_loop:
     stop ambient2
     $ show_character_sheet_overlay = False # enable later
 
+    if player_is_nana():
+        jump nana_start
+    # else continue with default maria start
+
 label start:
-    #jump scene2
+    jump next_loop
 
     scene black
     call screen time_loop_popup()
@@ -310,6 +318,7 @@ label window_scene:
     play sound "sfx/shatter.mp3"
     "The sound of shattering glass echoes through the chapel and Maria turns around in shock."
 
+label window_scene_entry:
     show broom_floor at broom_floor_pos
     show nana_sit nana_sit_idle brows_down iris_sad mouth_frown head_sad at nana_sit_pos
     show maria idle brows_neutral mouth_frown brows_up iris_right at maria_nana_sit_pos:
@@ -1045,3 +1054,204 @@ label scene_nana_window_fix_second_spell:
 
     # DEAD END => next loop
     jump next_loop
+
+label nana_start:
+    scene black:
+        matrixcolor BrightnessMatrix(0.1)
+    play ambient "sfx/birds2.ogg"
+    "The last rays of daylight are hitting the forest."
+
+    $ show_character_sheet_overlay = True
+    show nana idle iris_think mouth_frown brows_down at nana_pos
+    nana "Oh no, is it already this late?"
+
+    # TODO could add dialogue here like: What do we have here? => roll on nature => some important plant for later?
+    show nana iris_sad mouth_smile brows_neutral
+    nana "Let me just put a few more of these herbs in my pouch."
+
+    play sound "sfx/owl.ogg"
+    show nana iris_think brows_up
+    "An owl calls from somewhere among the trees."
+
+    show nana iris_center eyes_closed_up
+    nana "Oh, I really should be going now."
+
+    show nana eyes_blink mouth_neutral
+    nana "Mother must already be halfway to the Boulder by now..."
+
+    show nana eyes_squint brows_neutral mouth_pout
+    nana "...And she told me not to be late."
+
+    show nana mouth_smile iris_right eyes_blink
+    nana "Well, I suppose I'm only a little late."
+
+    play sound "sfx/owl.ogg"
+    show nana iris_think
+    "The owl seems to disapprove of Nana's remark."
+
+    show nana iris_sad
+    nana "Yeah, yeah. I get it."
+
+    show nana iris_right
+    nana "Potato Salad, are you ready?"
+
+    show nana:
+        linear 1.0 yoffset 2000
+    "Nana wedges Potato Salad between her butt cheeks and prepares to ascend."
+
+    nana "Potato Salad, up!"
+
+    if not nana_sheet.skill_test("arcana", 14):
+        "Nothing happens."
+
+        nana "Come on Potato Salad. You know what to do!" # mach hinne
+
+        if not nana_sheet.skill_test("arcana", 14):
+            play sound "sfx/bump.mp3"
+            "The front of the broom yanks upwards, hitting Nana in the face."
+
+            nana "Ouch, Potato Salad! Be a good boy!"
+
+            while True:
+                nana "Up!"
+
+                if nana_sheet.skill_test("arcana", 14):
+                    jump nana_ascend
+
+label nana_ascend:
+
+    play music "audio/Satie - Je te veux.mp3" fadein 1.0
+    #play music "audio/Edward Elgar - Salut dAmour Op12.mp3" fadein 1.0
+    #play music "audio/Liszt - Liebestraum No 3 Love Dream.mp3" fadein 1.0
+    stop ambient fadeout 30.0
+    show black:
+        linear 10.0 matrixcolor BrightnessMatrix(0.0) # set background to default black
+    hide nana
+    show nana_fly nana_fly_idle at nana_fly_pos:
+        yoffset 1000
+        easein 5.0 yoffset 0
+    "Nana and Potato Salad start ascending."
+
+    nana "And up we go!"
+
+    nana "See potato salad! That wasn't too hard, was it?"
+
+    show nana_fly mouth_frown brows_down
+    nana "But we reeeeaaally need to hurry now!"
+
+    show nana_fly iris_sad
+    nana "This is the first year Mother is letting me fly to the witches' gathering on my own, and it's already getting dark!"
+
+    show nana_fly iris_center
+    nana "But these herbs were exactly the kind that Camilla requested from me for her potions."
+
+    nana "She only requested a few though."
+
+    show nana_fly iris_right
+    "Nana looks at her rather full bag."
+
+    show nana_fly iris_center mouth_smile eyes_closed_up
+    nana "Well, I guess better to have more than to need more."
+
+    show nana_fly eyes_blink mouth_neutral brows_neutral
+    nana "I'll give them to her next week."
+
+    show nana_fly eyes_blink mouth_neutral brows_neutral
+    "The air is getting colder, as the last rays of light vanish."
+
+    show nana_fly mouth_smile brows_up
+    nana "Are you excited to see the other witches again, Potato Salad?"
+
+    show nana_fly mouth_pout brows_down eyes_squint
+    nana "It has been two years!"
+
+    show nana_fly mouth_neutral eyes_blink
+    nana "But we should still be careful not to be seen, as always!"
+
+    show nana_fly iris_left mouth_pout
+    nana "People are always so terrified of witches."
+
+    show nana_fly iris_center mouth_frown
+    nana "But I don't understand why. All the witches I know are such nice people!"
+
+    show nana_fly brows_angry
+    nana "Stupid church people..."
+
+    show nana_fly eyes_squint
+    if nana_sheet.skill_test("religion", 12):
+        nana "You must not allow a witch to live. ~ Exodus 22:18"
+    else:
+        nana "There was some stupid verse about burning witches. I can't remember."
+
+    show nana_fly eyes_blink iris_left
+    nana "Whoever came up with that was an idiot..."
+
+    play ambient2 "sfx/rain_thunder.ogg" volume 0.7 fadein 10.0
+    show nana_fly iris_center
+    "It starts to rain."
+
+    show nana_fly mouth_frown iris_think head_forward
+    nana "Oh, great. Is that my punishment?"
+
+    show nana_fly eyes_squint
+    nana "And thunder as well..."
+
+    show nana_fly head_neutral
+    "Nana tightens her grip on Potato Salad and squeezes him extra hard between her butt cheeks."
+
+    show nana_fly eyes_blink brows_neutral
+    nana "Potato Salad, did you know that I was suspected of being a witch a couple of times already?"
+
+    show nana_fly brows_angry
+    nana "But always for stupid reasons of course..."
+
+    show nana_fly brows_up
+    nana "One time, I was gathering some fireflies at dusk and putting them in a jar."
+
+    show nana_fly brows_updown
+    nana "Then some of the villagers saw me and went: Oh no! She's making enchanted potions! She must be a witch!"
+
+    "The weather is getting worse and stormy."
+
+    show nana_fly brows_up iris_left
+    nana "And you know, one other time, they were even spreading rumours that my mother is a witch."
+
+    show nana_fly iris_center brows_down
+    nana "It's because she always goes into the forest with an empty basket and returns with one full of mushrooms."
+
+    show nana_fly brows_up
+    nana "They were like: She must have a mushroom spell!"
+
+    show nana_fly mouth_pout brows_angry
+    nana "Stupid villagers. Too dumb to find mushrooms."
+
+    show nana_fly mouth_smile eyes_closed_up brows_down
+    nana "Though technically we're both witches."
+
+    show nana_fly eyes_blink iris_left mouth_frown
+    nana "But not because of that!"
+
+    show nana_fly iris_sad brows_updown
+    nana "You get it, right, Potato Salad?"
+
+    scene black
+    show black as black2:
+        matrixcolor BrightnessMatrix(1.0)
+    play sound "sfx/thunderstrike.ogg"
+    stop music
+    stop ambient
+    stop ambient2
+    
+    "A sudden flash of lightning blinds Nana."
+
+    show black as black2:
+        alpha 1.0
+        linear 0.5 alpha 0.0
+    nana "Ahhhhh!"
+
+    scene black
+    play sound "sfx/shatter.mp3"
+    play ambient2 "sfx/rain.ogg" volume 0.8 fadein 2.0
+    "Nana appears to have crashed into a window."
+
+    jump window_scene_entry

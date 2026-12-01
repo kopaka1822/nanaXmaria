@@ -621,11 +621,66 @@ label scene_nana_onmyway_boulder_finish:
     jump scene_maria_nana_discuss_magic
 
 label scene_nana_onmyway_herbs:
-    "TODO"
+    nana "Gathering herbs."
+    
+    show nana iris_left
+    nana "Outside of the chapel."
+
+    show nana iris_sad
+    nana "For... uhm... herbal purposes."
+
+    show nana iris_center brows_down mouth_bigsmile
+    "Nana gives Maria an awkward smile."
+
     if nana_sheet.skill_test("deception", 8):
-        "success"
+        show maria mouth_bigsmile brows_up
+        maria "I see. Well, that explains it."
+
+        show maria brows_updown mouth_smile
+        maria "And the storm pushed you through the window?!"
+
+        show nana brows_up mouth_smile
+        nana "Ah, yes! Exactly! It's incredibly stormy today!"
+
+        show nana iris_think brows_updown
+        nana "Terrible weather for flying, right?"
+
+        show nana brows_down iris_center
+        nana "I mean, not that I was! I just mean, for birds, it is terrible."
     else:
-        "fail"
+        show maria brows_updown mouth_neutral
+        maria "For herbal purposes?"
+
+        show maria brows_up mouth_smile
+        maria "What herbs were you collecting?"
+
+        show nana brows_up mouth_smile
+        nana "Oh, I can show you!"
+
+        show nana iris_think
+        nana "I got them in my pouch."
+
+        show nana iris_right
+        "Nana reaches for the pouch that should be attached to the left side of her dress."
+
+        show nana mouth_frown brows_down
+        nana "Oh."
+
+        show nana iris_sad
+        nana "It appears that I have lost the pouch before I, uhm... made contact with the window."
+
+        show nana iris_center brows_up
+        nana "But I definitely had it before that!"
+
+        show nana mouth_pout
+        show maria brows_updown mouth_neutral
+        maria "..."
+
+        show nana iris_think mouth_frown brows_updown
+        nana "I mean, I must have had it. Otherwise, where would I have put the herbs?"
+
+        show nana iris_left brows_up mouth_smile
+        nana "I wouldn't have put them in my socks, you know!"
 
     jump scene_maria_nana_discuss_magic
     
@@ -1255,3 +1310,11 @@ label nana_ascend:
     "Nana appears to have crashed into a window."
 
     jump window_scene_entry
+
+
+label scene_nana_window_fix_first_spell:
+label scene_nana_window_fix_normal:
+    "END OF DEMO."
+    "Thank you for playing <3"
+    return
+    

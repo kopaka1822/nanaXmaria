@@ -137,7 +137,7 @@ label next_loop:
     # else continue with default maria start
 
 label start:
-    jump next_loop
+    #jump next_loop
 
     scene black
     call screen time_loop_popup()
@@ -1111,6 +1111,9 @@ label scene_nana_window_fix_second_spell:
     jump next_loop
 
 label nana_start:
+    scene black
+    call screen time_loop_popup()
+    
     scene black:
         matrixcolor BrightnessMatrix(0.1)
     play ambient "sfx/birds2.ogg"
@@ -1180,8 +1183,32 @@ label nana_ascend:
     #play music "audio/Liszt - Liebestraum No 3 Love Dream.mp3" fadein 1.0
     stop ambient fadeout 30.0
     show black:
-        linear 10.0 matrixcolor BrightnessMatrix(0.0) # set background to default black
+        #linear 10.0 matrixcolor BrightnessMatrix(0.0) # set background to default black
+        matrixcolor BrightnessMatrix(0.0)
     hide nana
+    show stars:
+        anchor (0.5, 0.5)
+        pos (0.5, 0.3)
+        alpha 0.0
+        pause 4.0
+        easein 4.0 alpha 1.0
+    show star_noise:
+        anchor (0.5, 0.5)
+        pos (0.5, 0.5)
+        zoom 4.0
+        xtile 3
+        xoffset -1920
+        linear 300.0 xoffset 0
+        repeat
+    show moon:
+        anchor (0.5, 0.5)
+        pos (0.5, 0.3)
+        alpha 0.0
+        easein 4.0 alpha 1.0
+    show black as cloud:
+        alpha 0.0
+        matrixcolor BrightnessMatrix(0.2)
+
     show nana_fly nana_fly_idle at nana_fly_pos:
         yoffset 1000
         easein 5.0 yoffset 0
@@ -1242,6 +1269,8 @@ label nana_ascend:
     nana "Whoever came up with that was an idiot..."
 
     play ambient2 "sfx/rain_thunder.ogg" volume 0.7 fadein 10.0
+    show black as cloud:
+        ease 5.0 alpha 0.8
     show nana_fly iris_center
     "It starts to rain."
 

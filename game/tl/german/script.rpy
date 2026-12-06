@@ -691,7 +691,7 @@ translate german scene_maria_introduces_herself_81f3c00e:
 translate german scene_maria_introduces_herself_92252bb4:
 
     # "A howling gust of wind rushes through the broken window."
-    "Eine heulender Wind weht durch das zerbrochene Fenster."
+    "Ein heulender Wind weht durch das zerbrochene Fenster."
 
 # game/script.rpy:516
 translate german scene_nana_introduces_herself_654b9885:
@@ -817,7 +817,7 @@ translate german scene_maria_nana_discuss_magic_06d03f92:
 translate german scene_maria_nana_discuss_magic_dce61d55:
 
     # maria "Death has come through our windows and entered our palaces ~ Jeremiah 9:21"
-    maria "Der Tod ist durch unsere Fenstern gekommen und in unsere Paläste eingedrungen. ~ Jeremia Kapitel 9, Vers 21"
+    maria "Der Tod ist durch unsere Fenster gekommen und in unsere Paläste eingedrungen. ~ Jeremia Kapitel 9, Vers 21"
 
 # game/script.rpy:620
 translate german scene_maria_nana_discuss_magic_a20cefa7:
@@ -1399,7 +1399,7 @@ translate german scene_nana_window_fix_second_spell_d3f508b6:
 translate german scene_nana_window_fix_second_spell_b862df9d:
 
     # "A cold gust of wind blows through the chapel as she opens the door."
-    "Als sie die Tür öffnet, weht ein kalter Wind durch die Kapelle."
+    "Als sie die Tür öffnet, weht ein kalter Luftzug durch die Kapelle."
 
 # game/script.rpy:986
 translate german scene_nana_window_fix_second_spell_f0c7e735:
@@ -1465,7 +1465,7 @@ translate german scene_nana_window_fix_second_spell_86e124a6:
 translate german scene_nana_window_fix_second_spell_cb5ef7a0:
 
     # "Maria stares at the scene before her, unable to comprehend what has just happened"
-    "Maria ist fassungslose, und versucht zu begreifen, was gerade geschehen ist."
+    "Maria ist fassungslos und versucht zu begreifen, was gerade geschehen ist."
 
 # game/script.rpy:1041
 translate german scene_nana_window_fix_second_spell_0b27c399:
@@ -1483,7 +1483,7 @@ translate german scene_nana_window_fix_second_spell_81c3ce2e:
 translate german scene_nana_window_fix_second_spell_1d53b880:
 
     # "The acrid smell of burnt flesh drifts towards her."
-    "Der ätzende Geruch von verbrannten Fleische kommt ihr entgegen."
+    "Der ätzende Geruch von verbranntem Fleische kommt ihr entgegen."
 
 # game/script.rpy:1049
 translate german scene_nana_window_fix_second_spell_b4ce0f93:
@@ -1513,7 +1513,7 @@ translate german scene_nana_window_fix_second_spell_6d02dfd8:
 translate german scene_nana_window_fix_second_spell_f43bbd2f:
 
     # maria "The chapel bell hasn't rung once in my entire lifetime!"
-    maria "Die Glocke der Kappelle hat mein ganzes Leben lang nicht einmal geläutet!"
+    maria "Die Glocke der Kapelle hat mein ganzes Leben lang nicht einmal geläutet!"
 
 # game/script.rpy:1068
 translate german scene_nana_window_fix_second_spell_33e2b90f:

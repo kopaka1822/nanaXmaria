@@ -22,7 +22,7 @@
 
     # game/script.rpy:529
     old "Gathering herbs (Deception [deception_chance]%)"
-    new "Kräuter sammeln (Täuschung [deception_chance]%)"
+    new "Kräuter sammeln (Täuschen [deception_chance]%)"
 
     # game/script.rpy:556
     old "A family gathering?"
@@ -44,9 +44,17 @@
     old "Is Horseradish a first shape?"
     new "Ist Meerrettich auch eine erste Form?"
 
-    # game/script.rpy:760
-    old "I know a second spell to fix the window!"
-    new "Ich kenne einen Zweiten Zauber, um das Fenster zu reparieren!"
+    # game/script.rpy:894
+    old "I know a Second Spell to fix the window!"
+    new "Ich kenne einen Zweiten Zauber, der das Fenster repariert!"
+
+    # game/script.rpy:897
+    old "I know a First Spell to fix the window! (Deception [deception_chance]%)"
+    new "Ich kenne einen Ersten Zauber, um das Fenster zu reparieren! (Täuschen [deception_chance]%)"
+
+    # game/script.rpy:900
+    old "Let's just repair that normally (Persuasion [persuasion_chance]%)"
+    new "Lass es uns einfach ganz normal reparieren (Überzeugen [persuasion_chance]%)"
 
 
 # game/script.rpy:41
@@ -233,7 +241,7 @@ translate german start_d56d7bf4:
 translate german start_b6f9bcb3:
 
     # maria "Though most of the time, it only shelters me... from my sister's constant bragging back home."
-    maria "Meistens bietet es allerdings nur mir Schutz ... vor dem ständigen Generve meiner Schwester zu Hause."
+    maria "Meistens bietet es allerdings nur mir Schutz... vor dem ständigen Generve meiner Schwester zu Hause."
 
 # game/script.rpy:151
 translate german start_4c3f455a:
@@ -275,7 +283,7 @@ translate german start_17f60f53:
 translate german start_bc26c177:
 
     # maria "Though I do wish the path had a few more people on it..."
-    maria "Auch wenn ich mir wünschte, dass ein paar mehr Menschen auf diesem Weg unterwegs wären ..."
+    maria "Auch wenn ich mir wünschte, dass ein paar mehr Menschen auf diesem Weg unterwegs wären..."
 
 # game/script.rpy:174
 translate german start_1f4d85a8:
@@ -337,14 +345,14 @@ translate german window_scene_a14714db:
     # "The sound of shattering glass echoes through the chapel and Maria turns around in shock."
     "Das Geräusch von brechendem Glas hallt durch die Kapelle, und Maria erschrickt."
 
-# game/script.rpy:304
-translate german window_scene_33005d36:
+# game/script.rpy:328
+translate german window_scene_entry_33005d36:
 
     # nana "Ouch, ouch, ouch! Oh no, potato salad! Are you alright?!"
     nana "Au, au, au! Oh nein, Kartoffelsalat! Geht es dir gut?!"
 
-# game/script.rpy:307
-translate german window_scene_9e2f0bd9:
+# game/script.rpy:331
+translate german window_scene_entry_9e2f0bd9:
 
     # "Nana reaches out to the broom."
     "Nana greift nach dem Besen."
@@ -401,7 +409,7 @@ translate german maria_menu_potato_salad_98f310fc:
 translate german maria_menu_potato_salad_4752af81:
 
     # nana "Oh, yes! This is potato salad! And it's, um... just a normal broom. Nothing special!"
-    nana "Oh, ja! Kartoffelsalat! Er ist, ähm ... nur ein ganz normaler Besen. Nichts Verdächtiges!"
+    nana "Oh, ja! Kartoffelsalat! Er ist, ähm... nur ein ganz normaler Besen. Nichts Verdächtiges!"
 
 # game/script.rpy:351
 translate german maria_menu_potato_salad_0d722dc9:
@@ -467,7 +475,7 @@ translate german maria_menu_charisma1_1e732413:
 translate german maria_menu_charisma1_4654817d:
 
     # nana "Oh! I... well..."
-    nana "Oh! Ich ... ähm..."
+    nana "Oh! Ich... ähm..."
 
 # game/script.rpy:390
 translate german maria_menu_charisma1_351aa1f8:
@@ -515,7 +523,7 @@ translate german maria_menu_charisma1_9d1dbf42:
 translate german maria_menu_charisma1_ae147dfa:
 
     # nana "Oh! The door? I think it should be... right over there!"
-    nana "Oh! Die Tür? Ich glaube, sie müsste ... da sein!"
+    nana "Oh! Die Tür? Ich glaube, sie müsste... da sein!"
 
 # game/script.rpy:416
 translate german maria_menu_charisma1_86e124a6:
@@ -593,7 +601,7 @@ translate german scene_maria_introduces_herself_2d01de99:
 translate german scene_maria_introduces_herself_8a1637c4:
 
     # maria "The Spirit himself testifies that we are God's children. ~ Romans 8:16"
-    maria "Der Heilige Geist sagt selber, dass wir Kinder Gottes sind. ~ Römer 8,16"
+    maria "Der Heilige Geist sagt selber, dass wir Kinder Gottes sind. ~ Römer Kapitel 8, Vers 16"
 
 # game/script.rpy:462
 translate german scene_maria_introduces_herself_a20cefa7_1:
@@ -611,7 +619,7 @@ translate german scene_maria_introduces_herself_5d02134c:
 translate german scene_maria_introduces_herself_5bf4dba0:
 
     # nana "I see! Sister Maria, that is impressive!"
-    nana "Verstehe! Sehr beeindruckent Schwester Maria!"
+    nana "Verstehe! Sehr beeindruckend Schwester Maria!"
 
 # game/script.rpy:472
 translate german scene_maria_introduces_herself_04c928ad:
@@ -635,7 +643,7 @@ translate german scene_maria_introduces_herself_a20cefa7_2:
 translate german scene_maria_introduces_herself_7adc9025:
 
     # maria "The youngest daughter of my parents already calls me sister, and I don't need anyone else to call me that."
-    maria "Die jüngste Tochter meiner Eltern nennt mich schon die ganze Zeit Schwester. Das reicht dann auch."
+    maria "Die kleine Tochter meiner Eltern nennt mich schon die ganze Zeit Schwester. Das reicht dann auch."
 
 # game/script.rpy:486
 translate german scene_maria_introduces_herself_44a93fc9:
@@ -701,7 +709,7 @@ translate german scene_nana_introduces_herself_5a3d9697:
 translate german scene_nana_introduces_herself_b66701ca:
 
     # nana "I was um..."
-    nana "Ich war, äh ..."
+    nana "Ich war, äh..."
 
 # game/script.rpy:539
 translate german scene_nana_onmyway_boulder_53085673:
@@ -719,7 +727,7 @@ translate german scene_nana_onmyway_boulder_6b463546:
 translate german scene_nana_onmyway_boulder_c63f3070:
 
     # nana "Yes! There's a gathering there, and..."
-    nana "Ja, genau! Da findet nämlich gerade ein Treffen statt, und ..."
+    nana "Ja, genau! Da findet nämlich gerade ein Treffen statt, und..."
 
 # game/script.rpy:550
 translate german scene_nana_onmyway_boulder_6a8b8892:
@@ -743,7 +751,7 @@ translate german scene_nana_onmyway_boulder2_c4394dff:
 translate german scene_nana_onmyway_boulder2_6606de6d:
 
     # nana "Yes! Um, my family is gathering there every few years to do... um, family things!"
-    nana "Ja! Ähm, meine Familie trifft sich dort nämlich alle paar Jahre, um ... äh, Familiendinge zu machen!"
+    nana "Ja! Ähm, meine Familie trifft sich dort nämlich alle paar Jahre, um... äh, Familiendinge zu machen!"
 
 # game/script.rpy:579
 translate german scene_nana_onmyway_boulder3_15f5e966:
@@ -754,8 +762,8 @@ translate german scene_nana_onmyway_boulder3_15f5e966:
 # game/script.rpy:582
 translate german scene_nana_onmyway_boulder3_51657808:
 
-    # nana "Yeah, you know, like, singing and dancing and ... stuff."
-    nana "Ja, du weißt schon, so Singen und Tanzen und ... so."
+    # nana "Yeah, you know, like, singing and dancing and... stuff."
+    nana "Ja, du weißt schon, so Singen und Tanzen und... so."
 
 # game/script.rpy:585
 translate german scene_nana_onmyway_boulder3_3fd8ab5c:
@@ -809,7 +817,7 @@ translate german scene_maria_nana_discuss_magic_06d03f92:
 translate german scene_maria_nana_discuss_magic_dce61d55:
 
     # maria "Death has come through our windows and entered our palaces ~ Jeremiah 9:21"
-    maria "Der Tod ist durch unsere Fenstern gekommen und in unsere Paläste eingedrungen. ~ Jeremia 9,21"
+    maria "Der Tod ist durch unsere Fenstern gekommen und in unsere Paläste eingedrungen. ~ Jeremia Kapitel 9, Vers 21"
 
 # game/script.rpy:620
 translate german scene_maria_nana_discuss_magic_a20cefa7:
@@ -923,7 +931,7 @@ translate german scene_nana_mayonnaise_bb008b8d:
 translate german scene_nana_mayonnaise_26f80eff:
 
     # maria "I think it could be... but I am not sure. I haven't studied arcana."
-    maria "Ich weiß nicht, vielleicht ... aber ganz sicher bin ich mir nicht. Ich hab' das nicht studiert."
+    maria "Ich weiß nicht, vielleicht... aber ganz sicher bin ich mir nicht. Ich hab' das nicht studiert."
 
 # game/script.rpy:704
 translate german scene_nana_horseradish_cbd699b5:
@@ -941,7 +949,7 @@ translate german scene_nana_horseradish_b0693671:
 translate german scene_nana_horseradish_9c04538b:
 
     # maria "I don't think it is... There was some catch to it, I forgot."
-    maria "Ich glaube nicht ... Es gab da einen Haken, aber ich kann mich nicht mehr so ganz daran erinnern."
+    maria "Ich glaube nicht... Es gab da einen Haken, aber ich kann mich nicht mehr so ganz daran erinnern."
 
 # game/script.rpy:714
 translate german scene_magic2_43871479:
@@ -959,7 +967,7 @@ translate german scene_magic2_fc3829b5:
 translate german scene_magic2_196a2b0c:
 
     # maria "So he created the {b}Second Spells{/b} to create unimaginable things."
-    maria "Also erschuf er die {b}Zweiten Zauber{/b}, um Schabernack zu provozieren."
+    maria "Also erschuf er die {b}Zweiten Zauber{/b}, um Schabernack zu treiben."
 
 # game/script.rpy:720
 translate german scene_magic2_b86de3c4:
@@ -985,11 +993,11 @@ translate german scene_magic2_5226e200:
     # nana "Oh, don't worry! I am a mage that only uses First Spells!"
     nana "Oh, keine Sorge! Ich bin nämlich tatsächlich eine Magierin und verwende nur Erste Zauber!"
 
-# game/script.rpy:728
-translate german scene_magic2_46d1845b:
+# game/script.rpy:822
+translate german scene_magic2_35ee804e:
 
-    # nana "Mostly, -I mean exclusively! First Spells!"
-    nana "Meistens, ähm - ich meine ausschließlich, Erste Zauber!"
+    # nana "Mostly, -I mean, exclusively! First Spells!"
+    nana "Hauptsächlich - ich meine, ausschließlich, Erste Zauber!"
 
 # game/script.rpy:730
 translate german scene_magic2_22cd2a28:
@@ -1001,7 +1009,7 @@ translate german scene_magic2_22cd2a28:
 translate german scene_magic2_952ae7bc:
 
     # maria "(Did she just slip up by saying 'mostly'?)"
-    maria "(Hat sie gerade „meistens“ Erste Zauber gesagt?)"
+    maria "(Hat sie gerade „Hauptsächlich“ Erste Zauber gesagt?)"
 
 # game/script.rpy:736
 translate german scene_magic2_a20cefa7:
@@ -1032,4 +1040,898 @@ translate german scene_window_fix_5ad625ed:
 
     # maria "How are we going to fix the window?"
     maria "Wie wollen wir das Fenster reparieren?"
+
+# game/script.rpy:624
+translate german scene_nana_onmyway_herbs_da4d55df:
+
+    # nana "Gathering herbs."
+    nana "Kräuter sammeln."
+
+# game/script.rpy:627
+translate german scene_nana_onmyway_herbs_e6506c4f:
+
+    # nana "Outside of the chapel."
+    nana "Draußen vor der Kapelle."
+
+# game/script.rpy:630
+translate german scene_nana_onmyway_herbs_53252e60:
+
+    # nana "For... uhm... herbal purposes."
+    nana "Für... ähm... Kräuterzwecke."
+
+# game/script.rpy:633
+translate german scene_nana_onmyway_herbs_84ad478f:
+
+    # "Nana gives Maria an awkward smile."
+    "Nana gibt Maria ein merkwürdiges Lächeln."
+
+# game/script.rpy:637
+translate german scene_nana_onmyway_herbs_ea66a324:
+
+    # maria "I see. Well, that explains it."
+    maria "Ach so. Das macht natürlich Sinn."
+
+# game/script.rpy:640
+translate german scene_nana_onmyway_herbs_aede066f:
+
+    # maria "And the storm pushed you through the window?!"
+    maria "Und der böse Sturm hat dich durch das Fenster geweht?!"
+
+# game/script.rpy:643
+translate german scene_nana_onmyway_herbs_58b4298c:
+
+    # nana "Ah, yes! Exactly! It's incredibly stormy today!"
+    nana "Ah, ja! Genau! Es ist heute richtig stürmisch!"
+
+# game/script.rpy:646
+translate german scene_nana_onmyway_herbs_e34c4b2a:
+
+    # nana "Terrible weather for flying, right?"
+    nana "Bei so einem Wetter kann man kaum fliegen!"
+
+# game/script.rpy:649
+translate german scene_nana_onmyway_herbs_ccd4a087:
+
+    # nana "I mean, not that I was! I just mean, for birds, it is terrible."
+    nana "Also ich meine, nicht das ich geflogen bin oder so. Sondern für Vögel, für die ist das bestimmt schwer!"
+
+# game/script.rpy:652
+translate german scene_nana_onmyway_herbs_6e88d2da:
+
+    # maria "For herbal purposes?"
+    maria "Für Kräuterzwecke?"
+
+# game/script.rpy:655
+translate german scene_nana_onmyway_herbs_3f97ee1d:
+
+    # maria "What herbs were you collecting?"
+    maria "Was für Kräuter sammelst du denn?"
+
+# game/script.rpy:658
+translate german scene_nana_onmyway_herbs_d5616731:
+
+    # nana "Oh, I can show you!"
+    nana "Oh, moment, ich zeig' sie dir!"
+
+# game/script.rpy:661
+translate german scene_nana_onmyway_herbs_5d9b8962:
+
+    # nana "I got them in my pouch."
+    nana "Ich hab' sie in meinem Beutel."
+
+# game/script.rpy:664
+translate german scene_nana_onmyway_herbs_821a0380:
+
+    # "Nana reaches for the pouch that should be attached to the left side of her dress."
+    "Nana greift nach dem Beutel, der eigentlich an der linken Seite ihres Kleides hängen sollte."
+
+# game/script.rpy:667
+translate german scene_nana_onmyway_herbs_1d2edd44:
+
+    # nana "Oh."
+    nana "Oh."
+
+# game/script.rpy:670
+translate german scene_nana_onmyway_herbs_54a0e36c:
+
+    # nana "It appears that I have lost the pouch before I, uhm... made contact with the window."
+    nana "Scheinbar hab' ich meinen Beutel verloren, als ich, ähm... Bekanntschaft mit dem Fenster gemacht habe."
+
+# game/script.rpy:673
+translate german scene_nana_onmyway_herbs_6221e2aa:
+
+    # nana "But I definitely had it before that!"
+    nana "Aber davor hatte ich ihn noch, wirklich!"
+
+# game/script.rpy:677
+translate german scene_nana_onmyway_herbs_86e124a6:
+
+    # maria "..."
+    maria "..."
+
+# game/script.rpy:680
+translate german scene_nana_onmyway_herbs_c5f746b7:
+
+    # nana "I mean, I must have had it. Otherwise, where would I have put the herbs?"
+    nana "Ich meine, ich muss ihn gehabt haben. Wo hätte ich denn sonst die Kräuter hingetan?"
+
+# game/script.rpy:683
+translate german scene_nana_onmyway_herbs_37e725b3:
+
+    # nana "I wouldn't have put them in my socks, you know!"
+    nana "Ganz sicherlich nicht in meine Socken, oder?!"
+
+# game/script.rpy:798
+translate german scene_magic2_39be1649:
+
+    # maria "Anyway, let me continue:"
+    maria "Na gut, ich fahre fort:"
+
+# game/script.rpy:807
+translate german scene_magic2_4b4ea5b1:
+
+    # maria "These Second Spells can create curses, illusions, and even monsters."
+    maria "Die Zweiten Zauber können Flüche, Illusionen und sogar Monster beschwören."
+
+# game/script.rpy:819
+translate german scene_magic2_a605469f:
+
+    # nana "Oh, don't worry! I'm a mage who only uses First Spells!"
+    nana "Oh, keine Sorge! Ich bin tatsächlich eine Magierin, die natürlich nur Erste Zauber benutzt!"
+
+# game/script.rpy:825
+translate german scene_magic2_0783ace6:
+
+    # "Nana looks at Maria with wide eyes and a big smile, as if she was waiting for praise."
+    "Nana sieht Maria mit großen Augen und einem breiten Lächeln an, so als wollte sie gelobt werden."
+
+# game/script.rpy:848
+translate german scene_window_fix_9672bef9:
+
+    # nana "You know, actually, I just wanted to test you!"
+    nana "Weißt du, eigentlich wollte ich dich nur testen!"
+
+# game/script.rpy:851
+translate german scene_window_fix_dffd0852:
+
+    # nana "To see if {b}you{/b} knew the difference between First and Second Spells!"
+    nana "Um zu sehen, ob {b}du{/b} den Unterschied zwischen Ersten und Zweiten Zaubern kennst!"
+
+# game/script.rpy:854
+translate german scene_window_fix_5f7c5615:
+
+    # "Nana gives Maria an overly confident smile."
+    "Nana zeigt Maria ein selbstgefälliges Lächeln."
+
+# game/script.rpy:859
+translate german scene_window_fix_7ca79494:
+
+    # maria "That's great, God's great!"
+    maria "Das ist toll, Gott ist toll!"
+
+# game/script.rpy:862
+translate german scene_window_fix_babdfedd:
+
+    # maria "I didn't expect to meet such a talented young mage today!"
+    maria "Ich hab nicht damit gerechnet, dass mir heute eine Magierin über den Weg läuft!"
+
+# game/script.rpy:865
+translate german scene_window_fix_4c23828f:
+
+    # nana "Well, I haven't shown you any of my magic yet!"
+    nana "Na ja, ich habe dir ja auch noch nichts von meiner Magie gezeigt!"
+
+# game/script.rpy:871
+translate german scene_window_fix_58483b64:
+
+    # maria "Oh? Is that so?"
+    maria "Ach? Ist das so?"
+
+# game/script.rpy:875
+translate german scene_window_fix_755dc3fd:
+
+    # maria "(As if... But I'll just play along for now.)"
+    maria "(Als ob... Aber ich tue einfach mal so.)"
+
+# game/script.rpy:878
+translate german scene_window_fix_615bae9f:
+
+    # maria "I suppose I should be honoured to have passed your little test."
+    maria "Ich sollte mich wohl geehrt fühlen, dass ich deinen kleinen {b}Test{/b} bestanden habe."
+
+# game/script.rpy:881
+translate german scene_window_fix_9b6889d6:
+
+    # nana "Yes! Exactly!"
+    nana "So ist es!"
+
+# game/script.rpy:884
+translate german scene_window_fix_89c395d7:
+
+    # "Nana nods enthusiastically."
+    "Nana nickt begeistert."
+
+# game/script.rpy:888
+translate german scene_window_fix_1d52ec9b:
+
+    # maria "So, how about we fix the window with that little magic of yours?"
+    maria "Wie wäre es denn, wenn wir das Fenster mit deiner tollen Magie reparieren?"
+
+# game/script.rpy:908
+translate german scene_nana_window_fix_second_spell_482870ca:
+
+    # nana "I know a Second Spell to fix the window!"
+    nana "Ich kenne einen Zweiten Zauber, der das Fenster repariert!"
+
+# game/script.rpy:912
+translate german scene_nana_window_fix_second_spell_ff0bd530:
+
+    # nana "It's actually quite simple! I just need to..."
+    nana "Der ist eigentlich ganz einfach! Ich muss nur..."
+
+# game/script.rpy:917
+translate german scene_nana_window_fix_second_spell_97eafc7d:
+
+    # nana "..."
+    nana "..."
+
+# game/script.rpy:920
+translate german scene_nana_window_fix_second_spell_1d2edd44:
+
+    # nana "Oh."
+    nana "Oh."
+
+# game/script.rpy:924
+translate german scene_nana_window_fix_second_spell_2b30a48f:
+
+    # nana "I mean..."
+    nana "Ich meine..."
+
+# game/script.rpy:927
+translate german scene_nana_window_fix_second_spell_4ddfb51b:
+
+    # "Nana slowly realizes what she just said."
+    "Nana realisiert langsam, was sie gerade gesagt hat."
+
+# game/script.rpy:929
+translate german scene_nana_window_fix_second_spell_924293c4:
+
+    # maria "A Second Spell?"
+    maria "Ein Zweiter Zauber?"
+
+# game/script.rpy:931
+translate german scene_nana_window_fix_second_spell_712d5497:
+
+    # maria "In this chapel?"
+    maria "In dieser Kapelle?"
+
+# game/script.rpy:934
+translate german scene_nana_window_fix_second_spell_d703fbc7:
+
+    # nana "It's a perfectly safe one! I promise!"
+    nana "Er ist vollkommen harmlos! Wirklich!"
+
+# game/script.rpy:937
+translate german scene_nana_window_fix_second_spell_9200ca4b:
+
+    # maria "In the name of Jesus... So you are a witch after all?"
+    maria "Im Namen Jesu... Du bist also doch eine Hexe?"
+
+# game/script.rpy:940
+translate german scene_nana_window_fix_second_spell_03dcfb31:
+
+    # nana "Well, I guess the cat's out of the bag now..."
+    nana "Na ja, jetzt ist die Katze wohl aus dem Sack..."
+
+# game/script.rpy:943
+translate german scene_nana_window_fix_second_spell_f64795d9:
+
+    # nana "But you know, not many people get to see a witch at work!"
+    nana "Aber weißt du, es gibt nicht viele, die schon mal eine Hexe bei der Arbeit gesehen haben!"
+
+# game/script.rpy:946
+translate german scene_nana_window_fix_second_spell_8139d09b:
+
+    # nana "That's... that's worth something, I think."
+    nana "Das... das ist schon was besonderes, denke ich."
+
+# game/script.rpy:950
+translate german scene_nana_window_fix_second_spell_7de2a311:
+
+    # nana "I'm not saying you should be impressed. I'm just saying, you could be, if you wanted!"
+    nana "Also ich sag' jetzt, dass du beeindruckt sein musst. Aber du könntest es sein..."
+
+# game/script.rpy:954
+translate german scene_nana_window_fix_second_spell_c1403aa9:
+
+    # maria "Do not turn to witches, for you will be defiled by them. ~ Leviticus 19:31"
+    maria "Sucht niemals Hilfe bei Hexen, denn sonst werdet ihr verunreinigt. ~ Drittes Buch Mose Kapitel 19, Vers 31"
+
+# game/script.rpy:956
+translate german scene_nana_window_fix_second_spell_16afa135:
+
+    # maria "I will not have this sacred chapel desecrated by a witch's magic!"
+    maria "Potzblitz! Ich werde diese Kapelle nicht von einer Hexe verunreinigen lassen!"
+
+# game/script.rpy:959
+translate german scene_nana_window_fix_second_spell_7584f370:
+
+    # nana "But repairing it with a Second Spell is our easiest option!"
+    nana "Aber der Zweite Zauber wäre die einfachste Option!"
+
+# game/script.rpy:963
+translate german scene_nana_window_fix_second_spell_1f68ea20:
+
+    # maria "Your only option now is the door!"
+    maria "Deine einzige Option ist jetzt die Tür!"
+
+# game/script.rpy:965
+translate german scene_nana_window_fix_second_spell_3b1759f4:
+
+    # maria "I wanted to save you, but perhaps you're beyond salvation."
+    maria "Ich wollte dich von deinen Sünden erlösen, aber bei dir ist wohl der Zug bereits abgefahren."
+
+# game/script.rpy:968
+translate german scene_nana_window_fix_second_spell_d14bf331:
+
+    # maria "Please leave this chapel. now."
+    maria "Bitte verlass diese Kapelle. Unverzüglich."
+
+# game/script.rpy:971
+translate german scene_nana_window_fix_second_spell_103d0832:
+
+    # nana "I'm sorry, Maria."
+    nana "Entschuldigung, Maria."
+
+# game/script.rpy:977
+translate german scene_nana_window_fix_second_spell_31fbd779:
+
+    # "Nana slowly makes her way towards the chapel door."
+    "Nana macht sich auf den Weg zur Tür."
+
+# game/script.rpy:981
+translate german scene_nana_window_fix_second_spell_d3f508b6:
+
+    # nana "I suppose I will use the door this time..."
+    nana "Diesmal nehme ich wohl besser die Tür..."
+
+# game/script.rpy:984
+translate german scene_nana_window_fix_second_spell_b862df9d:
+
+    # "A cold gust of wind blows through the chapel as she opens the door."
+    "Als sie die Tür öffnet, weht ein kalter Wind durch die Kapelle."
+
+# game/script.rpy:986
+translate german scene_nana_window_fix_second_spell_f0c7e735:
+
+    # "Nana steps outside and turns around one last time to look at Maria."
+    "Nana tritt hinaus und dreht sich ein letztes Mal um, um sich von Maria zu verabschieden."
+
+# game/script.rpy:990
+translate german scene_nana_window_fix_second_spell_1526066f:
+
+    # nana "Goodbye, Maria."
+    nana "Leb wohl, Maria."
+
+# game/script.rpy:999
+translate german scene_nana_window_fix_second_spell_c021e6ee:
+
+    # "A blinding flash illuminates the chapel and its surroundings."
+    "Ein greller Blitz erhellt die Kapelle."
+
+# game/script.rpy:1001
+translate german scene_nana_window_fix_second_spell_1a05943d:
+
+    # "For a brief moment, everything disappears in the white light."
+    "Für einen kurzen Augenblick verschwindet alles im weißen Licht."
+
+# game/script.rpy:1011
+translate german scene_nana_window_fix_second_spell_984b15f2:
+
+    # "When the light fades, Nana is still standing outside."
+    "Als das Licht verblasst, steht Nana immer noch draußen."
+
+# game/script.rpy:1013
+translate german scene_nana_window_fix_second_spell_7d266491:
+
+    # "A thin trail of smoke rises from her body."
+    "Dunst steigt von ihrem Körper nach oben."
+
+# game/script.rpy:1015
+translate german scene_nana_window_fix_second_spell_b3051ebf:
+
+    # "She doesn't move."
+    "Sie steht regungslos vor der Tür."
+
+# game/script.rpy:1027
+translate german scene_nana_window_fix_second_spell_04070388:
+
+    # "Then, she collapses onto her knees."
+    "Dann fällt sie auf die Knie."
+
+# game/script.rpy:1035
+translate german scene_nana_window_fix_second_spell_ed197c16:
+
+    # "And falls to the ground with a thud."
+    "Und plumpst mit einem dumpfen Aufprall zu Boden."
+
+# game/script.rpy:1037
+translate german scene_nana_window_fix_second_spell_86e124a6:
+
+    # maria "..."
+    maria "..."
+
+# game/script.rpy:1039
+translate german scene_nana_window_fix_second_spell_cb5ef7a0:
+
+    # "Maria stares at the scene before her, unable to comprehend what has just happened"
+    "Maria ist fassungslose, und versucht zu begreifen, was gerade geschehen ist."
+
+# game/script.rpy:1041
+translate german scene_nana_window_fix_second_spell_0b27c399:
+
+    # maria "Nana...?"
+    maria "Nana...?"
+
+# game/script.rpy:1045
+translate german scene_nana_window_fix_second_spell_81c3ce2e:
+
+    # "Maria takes a hesitant step towards the door."
+    "Maria macht einen zögerlichen Schritt in Richtung der Tür."
+
+# game/script.rpy:1047
+translate german scene_nana_window_fix_second_spell_1d53b880:
+
+    # "The acrid smell of burnt flesh drifts towards her."
+    "Der ätzende Geruch von verbrannten Fleische kommt ihr entgegen."
+
+# game/script.rpy:1049
+translate german scene_nana_window_fix_second_spell_b4ce0f93:
+
+    # maria "What...?"
+    maria "Was...?"
+
+# game/script.rpy:1053
+translate german scene_nana_window_fix_second_spell_dcca9361:
+
+    # "A deep, resonant chime echoes through the chapel."
+    "Ein dumpfer Glockenschlag hallt durch die Kapelle."
+
+# game/script.rpy:1059
+translate german scene_nana_window_fix_second_spell_a180a361:
+
+    # maria "The bell?"
+    maria "Die Glocke?"
+
+# game/script.rpy:1062
+translate german scene_nana_window_fix_second_spell_6d02dfd8:
+
+    # maria "But... How is that possible?"
+    maria "Aber... Wie kann das sein?"
+
+# game/script.rpy:1065
+translate german scene_nana_window_fix_second_spell_f43bbd2f:
+
+    # maria "The chapel bell hasn't rung once in my entire lifetime!"
+    maria "Die Glocke der Kappelle hat mein ganzes Leben lang nicht einmal geläutet!"
+
+# game/script.rpy:1068
+translate german scene_nana_window_fix_second_spell_33e2b90f:
+
+    # maria "Grandfather always said the mechanism had been stuck for decades."
+    maria "Großvater hat immer gesagt, dass dort irgendetwas klemmt."
+
+# game/script.rpy:1071
+translate german scene_nana_window_fix_second_spell_6a7a148d:
+
+    # maria "It never moved an inch whenever I tried to pull its rope."
+    maria "Wenn ich an dem Seil gezogen habe, hat sich die Glocke nie bewegt."
+
+# game/script.rpy:1076
+translate german scene_nana_window_fix_second_spell_75d2522e:
+
+    # "Another chime."
+    "Ein weiterer Glockenschlag ertönt."
+
+# game/script.rpy:1088
+translate german scene_nana_window_fix_second_spell_aa282a23:
+
+    # "Nana is lying on the ground, motionless."
+    "Nana liegt regungslos auf dem Boden."
+
+# game/script.rpy:1090
+translate german scene_nana_window_fix_second_spell_52d2ffa6:
+
+    # "Steam is still rising from her body."
+    "Noch immer steigt Dampf von ihrem Körper auf."
+
+# game/script.rpy:1092
+translate german scene_nana_window_fix_second_spell_21975d26:
+
+    # "The chances of getting killed by lightning are low, but never zero."
+    "Die Wahrscheinlichkeit, von einem Blitz getötet zu werden, ist gering, aber nicht null."
+
+# game/script.rpy:1094
+translate german scene_nana_window_fix_second_spell_8e08dc58:
+
+    # "And in reality, almost 90%% of people who get struck survive the incident."
+    "Tatsächlich überleben fast 90%% der Menschen, die von einem Blitz getroffen werden."
+
+# game/script.rpy:1096
+translate german scene_nana_window_fix_second_spell_7755e2fc:
+
+    # "This has been one unlucky day for Nana. And regrettably, her last."
+    "Das muss wirklich Nanas Pechtag gewesen sein. Und bedauerlicherweise war es auch ihr letzter."
+
+# game/script.rpy:1101
+translate german scene_nana_window_fix_second_spell_d5641c84:
+
+    # "The bell rings a third time."
+    "Die Glocke ertönt ein drittes Mal."
+
+# game/script.rpy:1106
+translate german scene_nana_window_fix_second_spell_06189ee0:
+
+    # "Everything fades to black and Maria starts feeling dizzy."
+    "Alles wird schwarz, und Maria verliert das Bewusstsein."
+
+# game/script.rpy:1108
+translate german scene_nana_window_fix_second_spell_19fdebe6:
+
+    # maria "What is happening...?"
+    maria "Was passiert hier...?"
+
+# game/script.rpy:1120
+translate german nana_start_19d538ef:
+
+    # "The last rays of daylight are hitting the forest."
+    "Die letzten Strahlen des Tageslichts dringen in den Wald ein."
+
+# game/script.rpy:1124
+translate german nana_start_64118fae:
+
+    # nana "Oh no, is it already this late?"
+    nana "Oh nein, ist es schon so spät?"
+
+# game/script.rpy:1128
+translate german nana_start_a51a8fc1:
+
+    # nana "Let me just put a few more of these herbs in my pouch."
+    nana "Ich nehm' nur noch die letzten paar Kräuter hier mit."
+
+# game/script.rpy:1132
+translate german nana_start_5c1028af:
+
+    # "An owl calls from somewhere among the trees."
+    "Irgendwo zwischen den Bäumen erklingt eine Eule."
+
+# game/script.rpy:1135
+translate german nana_start_1a8476e4:
+
+    # nana "Oh, I really should be going now."
+    nana "Oh, ich muss jetzt wirklich los."
+
+# game/script.rpy:1138
+translate german nana_start_0de41d11:
+
+    # nana "Mother must already be halfway to the Boulder by now..."
+    nana "Mutter ist bestimmt schon halb beim Brocken..."
+
+# game/script.rpy:1141
+translate german nana_start_f65c482c:
+
+    # nana "...And she told me not to be late."
+    nana "...Und sie hat gesagt, ich darf nicht zu spät sein."
+
+# game/script.rpy:1144
+translate german nana_start_5198b7af:
+
+    # nana "Well, I suppose I'm only a little late."
+    nana "Na ja, soo spät bin ich ja gar nicht dran."
+
+# game/script.rpy:1148
+translate german nana_start_533320f8:
+
+    # "The owl seems to disapprove of Nana's remark."
+    "Die Eule scheint Nanas Bemerkung zu kommentieren."
+
+# game/script.rpy:1151
+translate german nana_start_d970c2b2:
+
+    # nana "Yeah, yeah. I get it."
+    nana "Ja, ja. Hab's schon kapiert."
+
+# game/script.rpy:1154
+translate german nana_start_90fb3c2a:
+
+    # nana "Potato Salad, are you ready?"
+    nana "Kartoffelsalat, bist du bereit?"
+
+# game/script.rpy:1158
+translate german nana_start_af15afeb:
+
+    # "Nana wedges Potato Salad between her butt cheeks and prepares to ascend."
+    "Nana klemmt Kartoffelsalat zwischen ihre Arschbacken und macht sich bereit zum fliegen."
+
+# game/script.rpy:1160
+translate german nana_start_a17706a8:
+
+    # nana "Potato Salad, up!"
+    nana "Auf geht's Kartoffelsalat, flieg los!"
+
+# game/script.rpy:1163
+translate german nana_start_733f21a5:
+
+    # "Nothing happens."
+    "Nichts passiert."
+
+# game/script.rpy:1165
+translate german nana_start_aec3970c:
+
+    # nana "Come on Potato Salad. You know what to do!"
+    nana "Ach komm schon, Kartoffelsalat. Du weißt doch, wie der Hase läuft!"
+
+# game/script.rpy:1169
+translate german nana_start_8f06c10b:
+
+    # "The front of the broom yanks upwards, hitting Nana in the face."
+    "Die Spitze des Besens kippt nach oben und trifft Nana im Gesicht."
+
+# game/script.rpy:1171
+translate german nana_start_a0ea4924:
+
+    # nana "Ouch, Potato Salad! Be a good boy!"
+    nana "Auaa, Kartoffelsalat! Was hab ich dir getan?"
+
+# game/script.rpy:1174
+translate german nana_start_688488fa:
+
+    # nana "Up!"
+    nana "Hoch!"
+
+# game/script.rpy:1215
+translate german nana_ascend_d456e699:
+
+    # "Nana and Potato Salad start ascending."
+    "Nana und Kartoffelsalat fliegen in die Höhe."
+
+# game/script.rpy:1217
+translate german nana_ascend_75a881a2:
+
+    # nana "And up we go!"
+    nana "Und ab geht die Post!"
+
+# game/script.rpy:1219
+translate german nana_ascend_055e5df1:
+
+    # nana "See potato salad! That wasn't too hard, was it?"
+    nana "Siehst du, Kartoffelsalat! Das war doch ganz einfach, oder?"
+
+# game/script.rpy:1222
+translate german nana_ascend_58de12c9:
+
+    # nana "But we reeeeaaally need to hurry now!"
+    nana "Aber jetzt müssen wir uns wirklich beeilen!"
+
+# game/script.rpy:1225
+translate german nana_ascend_be4a7a97:
+
+    # nana "This is the first year Mother is letting me fly to the witches' gathering on my own, and it's already getting dark!"
+    nana "Das ist jetzt das erste Jahr, wo mich Mutter alleine zum Hexentreffen fliegen lässt, und es wird schon dunkel!"
+
+# game/script.rpy:1228
+translate german nana_ascend_61d81d09:
+
+    # nana "But these herbs were exactly the kind that Camilla requested from me for her potions."
+    nana "Aber das waren genau die Kräuter, die Kamilla von mir haben wollte..."
+
+# game/script.rpy:1230
+translate german nana_ascend_a4c055b9:
+
+    # nana "She only requested a few though."
+    nana "Allerdings wollte sie nur ein paar haben..."
+
+# game/script.rpy:1233
+translate german nana_ascend_7f164347:
+
+    # "Nana looks at her rather full bag."
+    "Nana sieht auf ihren prall gefüllten Beutel."
+
+# game/script.rpy:1236
+translate german nana_ascend_1b2f0acc:
+
+    # nana "Well, I guess better to have more than to need more."
+    nana "Na ja, lieber haben als brauchen!"
+
+# game/script.rpy:1239
+translate german nana_ascend_1819910c:
+
+    # nana "I'll give them to her next week."
+    nana "Ich geb' sie ihr dann nächste Woche."
+
+# game/script.rpy:1242
+translate german nana_ascend_8f2940d9:
+
+    # "The air is getting colder, as the last rays of light vanish."
+    "Die Luft wird kälter, und die letzten Sonnenstrahlen verschwinden."
+
+# game/script.rpy:1245
+translate german nana_ascend_ac35e0c0:
+
+    # nana "Are you excited to see the other witches again, Potato Salad?"
+    nana "Freust du dich auch darauf, die anderen Hexen wiederzusehen, Kartoffelsalat?"
+
+# game/script.rpy:1248
+translate german nana_ascend_6372851d:
+
+    # nana "It has been two years!"
+    nana "Es ist schon zwei Jahre her!"
+
+# game/script.rpy:1251
+translate german nana_ascend_41e17585:
+
+    # nana "But we should still be careful not to be seen, as always!"
+    nana "*flüster* Aber wir müssen aufpassen, dass uns niemand sieht!"
+
+# game/script.rpy:1254
+translate german nana_ascend_91ef685d:
+
+    # nana "People are always so terrified of witches."
+    nana "Alle haben immer Angst vor Hexen."
+
+# game/script.rpy:1257
+translate german nana_ascend_af37ad05:
+
+    # nana "But I don't understand why. All the witches I know are such nice people!"
+    nana "Aber ich versteh' nicht, warum. Alle Hexen, die ich kenne, sind voll nett!"
+
+# game/script.rpy:1260
+translate german nana_ascend_9205d35b:
+
+    # nana "Stupid church people..."
+    nana "Dumme Gläubige..."
+
+# game/script.rpy:1264
+translate german nana_ascend_85f7dae1:
+
+    # nana "You must not allow a witch to live. ~ Exodus 22:18"
+    nana "Eine Hexe sollt ihr nicht am Leben lassen! ~ Zweites Buch Mose Kapitel 22, Vers 17"
+
+# game/script.rpy:1266
+translate german nana_ascend_7a4777e3:
+
+    # nana "There was some stupid verse about burning witches. I can't remember."
+    nana "Da gab's so einen blöden Vers über Hexenverbrennung. Wie auch immer."
+
+# game/script.rpy:1269
+translate german nana_ascend_9103205b:
+
+    # nana "Whoever came up with that was an idiot..."
+    nana "Wer sich das ausgedacht hat, war ein Dummkopf..."
+
+# game/script.rpy:1275
+translate german nana_ascend_74a5fc8c:
+
+    # "It starts to rain."
+    "Es fängt an zu regnen."
+
+# game/script.rpy:1278
+translate german nana_ascend_e1f76fc6:
+
+    # nana "Oh, great. Is that my punishment?"
+    nana "Na toll. Ist das jetzt meine Bestrafung?"
+
+# game/script.rpy:1281
+translate german nana_ascend_71ae8691:
+
+    # nana "And thunder as well..."
+    nana "Und dann auch noch Gewitter..."
+
+# game/script.rpy:1284
+translate german nana_ascend_f686a85f:
+
+    # "Nana tightens her grip on Potato Salad and squeezes him extra hard between her butt cheeks."
+    "Nana greift fester nach Kartoffelsalat, damit sie nicht den Halt verliert."
+
+# game/script.rpy:1287
+translate german nana_ascend_8508b68b:
+
+    # nana "Potato Salad, did you know that I was suspected of being a witch a couple of times already?"
+    nana "Kartoffelsalat, wusstest du, dass mich die Leute schon öfters für eine Hexe gehalten haben?"
+
+# game/script.rpy:1290
+translate german nana_ascend_0fccedd5:
+
+    # nana "But always for stupid reasons of course..."
+    nana "Natürlich immer aus dämlichen Gründen..."
+
+# game/script.rpy:1293
+translate german nana_ascend_b63f12d3:
+
+    # nana "One time, I was gathering some fireflies at dusk and putting them in a jar."
+    nana "Ich habe mal am Abend Glühwürmchen in einem Glas gesammelt."
+
+# game/script.rpy:1296
+translate german nana_ascend_ade5d91e:
+
+    # nana "Then some of the villagers saw me and went: Oh no! She's making enchanted potions! She must be a witch!"
+    nana "Das haben ein paar der Dorftrottel gesehen und meinte sofort: Oh nein! Ein magisches Glas! Sie muss eine Hexe sein!"
+
+# game/script.rpy:1298
+translate german nana_ascend_b6d6aadd:
+
+    # "The weather is getting worse and stormy."
+    "Das Wetter wird immer schlechter und stürmischer."
+
+# game/script.rpy:1301
+translate german nana_ascend_edb90cac:
+
+    # nana "And you know, one other time, they were even spreading rumours that my mother is a witch."
+    nana "Und weißt du, ein andern mal haben sie meine Mutter verdächtigt!"
+
+# game/script.rpy:1304
+translate german nana_ascend_7a0183a2:
+
+    # nana "It's because she always goes into the forest with an empty basket and returns with one full of mushrooms."
+    nana "Sie geht nämlich immer mit einem leeren Korb in den Wald und kommt dann mit einem Korb voller Pilze zurück."
+
+# game/script.rpy:1307
+translate german nana_ascend_2894788a:
+
+    # nana "They were like: She must have a mushroom spell!"
+    nana "Die meinten dann so: Die hat auf jeden Fall einen Zauber für Pilze!"
+
+# game/script.rpy:1310
+translate german nana_ascend_35a6c179:
+
+    # nana "Stupid villagers. Too dumb to find mushrooms."
+    nana "Was für Trottel. Zu blöde, um Pilze zu finden."
+
+# game/script.rpy:1313
+translate german nana_ascend_31a9cb43:
+
+    # nana "Though technically we're both witches."
+    nana "Wobei, streng genommen sind wir ja wirklich Hexen."
+
+# game/script.rpy:1316
+translate german nana_ascend_48dc1e2a:
+
+    # nana "But not because of that!"
+    nana "Aber nicht deswegen!"
+
+# game/script.rpy:1319
+translate german nana_ascend_86999140:
+
+    # nana "You get it, right, Potato Salad?"
+    nana "Du verstehst was ich meine, oder, Kartoffelsalat?"
+
+# game/script.rpy:1329
+translate german nana_ascend_af743320:
+
+    # "A sudden flash of lightning blinds Nana."
+    "Ein greller Blitz blendet Nana."
+
+# game/script.rpy:1334
+translate german nana_ascend_cf2e34f4:
+
+    # nana "Ahhhhh!"
+    nana "Ahhhhh!"
+
+# game/script.rpy:1339
+translate german nana_ascend_c114aae9:
+
+    # "Nana appears to have crashed into a window."
+    "Nana scheint durch ein Fenster geflogen zu sein."
+
+# game/script.rpy:1346
+translate german scene_nana_window_fix_normal_cc4daaed:
+
+    # "END OF DEMO."
+    "ENDE DER DEMO."
+
+# game/script.rpy:1347
+translate german scene_nana_window_fix_normal_a9578212:
+
+    # "Thank you for playing <3"
+    "Danke fürs Spielen <3"
 

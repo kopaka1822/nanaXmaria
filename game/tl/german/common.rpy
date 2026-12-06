@@ -1219,3 +1219,75 @@
     # renpy/common/_errorhandling.rpym:892
     old "Parsing the script failed."
     new "Das Skript konnte nicht verarbeitet werden."
+
+    # renpy/common/00accessibility.rpy:143
+    old "Screen Reader"
+    new "Bildschirmleser"
+
+    # renpy/common/00accessibility.rpy:183
+    old "Self-Voicing Speed"
+    new "Sprachausgabe-Geschwindigkeit"
+
+    # renpy/common/00accessibility.rpy:205
+    old "Self-Voicing Voice"
+    new "Stimme der Sprachausgabe"
+
+    # renpy/common/00accessibility.rpy:293
+    old "Accessibility Menu. Use up and down arrows to navigate, and enter to activate buttons and bars. Press R to reset self-voicing settings to their default values and enable self-voicing."
+    new "Menü für Barrierefreiheit. Navigiere mit den Pfeiltasten nach oben und unten und drücke die Eingabetaste, um Schaltflächen und Regler zu aktivieren. Drücke R, um die Sprachausgabe auf die Standardwerte zurückzusetzen und sie einzuschalten."
+
+    # renpy/common/00accessibility.rpy:335
+    old "Press R to reset all self-voicing settings to their default values, and enable self-voicing."
+    new "Drücke R, um alle Einstellungen der Sprachausgabe auf ihre Standardwerte zurückzusetzen und die Sprachausgabe einzuschalten."
+
+    # renpy/common/00accessibility.rpy:342
+    old "Self-voicing settings reset."
+    new "Die Einstellungen der Sprachausgabe wurden zurückgesetzt."
+
+    # renpy/common/00keymap.rpy:372
+    old " Copied screenshot to clipboard."
+    new " Screenshot in die Zwischenablage kopiert."
+
+    # renpy/common/00preferences.rpy:476
+    old "screenreader voicing"
+    new "Bildschirmleser-Sprachausgabe"
+
+    # renpy/common/00preferences.rpy:479
+    old "screenreader voicing enable"
+    new "Bildschirmleser-Sprachausgabe einschalten"
+
+    # renpy/common/00preferences.rpy:481
+    old "screenreader voicing disable"
+    new "Bildschirmleser-Sprachausgabe ausschalten"
+
+    # renpy/common/00preferences.rpy:635
+    old "self voicing voice"
+    new "Stimme der Sprachausgabe"
+
+    # renpy/common/00preferences.rpy:637
+    old "voice [text]"
+    new "Stimme [text]"
+
+    # renpy/common/00preferences.rpy:640
+    old "voice "
+    new "Stimme "
+
+    # renpy/common/00preferences.rpy:648
+    old "self voicing speed"
+    new "Geschwindigkeit der Sprachausgabe"
+
+    # renpy/common/00preferences.rpy:651
+    old "self-voicing speed"
+    new "Geschwindigkeit der Sprachausgabe"
+
+    # renpy/common/00preferences.rpy:761
+    old "Screen reader voicing enabled. Press 'shift+V' to disable."
+    new "Bildschirmleser-Sprachausgabe eingeschaltet. Drücke 'shift+V', um sie auszuschalten."
+
+    # renpy/common/00sync.rpy:582
+    old "Sync Progress"
+    new "Synchronisierungsfortschritt"
+
+    # renpy/common/00updater.rpy:885
+    old "The update source does not support RPU updates."
+    new "Die Updatequelle unterstützt keine RPU-Updates."

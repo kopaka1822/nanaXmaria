@@ -1188,7 +1188,7 @@ label nana_ascend:
     hide nana
     show stars:
         anchor (0.5, 0.5)
-        pos (0.5, 0.3)
+        pos (0.5, 0.5)
         alpha 0.0
         pause 4.0
         easein 4.0 alpha 1.0

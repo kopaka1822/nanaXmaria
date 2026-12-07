@@ -27,6 +27,13 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -234,6 +241,13 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -282,6 +296,13 @@ style quick_menu:
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
@@ -348,9 +369,20 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    xsize 300
+    ysize 80
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    xalign 0.5
+    textalign 0.5
 
 
 ## Main Menu screen ############################################################
@@ -732,6 +764,13 @@ style page_label_text:
 
 style page_button:
     properties gui.button_properties("page_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style page_button_text:
     properties gui.text_properties("page_button")
@@ -872,6 +911,12 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
     foreground "gui/button/radio_[prefix_]foreground.png"
 
 style radio_button_text:
@@ -882,6 +927,12 @@ style check_vbox:
 
 style check_button:
     properties gui.button_properties("check_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
     foreground "gui/button/check_[prefix_]foreground.png"
 
 style check_button_text:
@@ -1139,6 +1190,13 @@ style help_text is gui_text
 style help_button:
     properties gui.button_properties("help_button")
     xmargin 12
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style help_button_text:
     properties gui.text_properties("help_button")
@@ -1217,6 +1275,13 @@ style confirm_prompt_text:
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
@@ -1430,6 +1495,13 @@ style nvl_button:
     properties gui.button_properties("nvl_button")
     xpos gui.nvl_button_xpos
     xanchor gui.nvl_button_xalign
+    background gui.button_idle_image
+    hover_background gui.button_hover_image
+    insensitive_background gui.button_idle_image
+    selected_idle_background gui.button_selected_image
+    selected_hover_background gui.button_selected_image
+    selected_insensitive_background gui.button_selected_image
+    foreground gui.button_character_foreground
 
 style nvl_button_text:
     properties gui.text_properties("nvl_button")

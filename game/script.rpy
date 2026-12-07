@@ -110,6 +110,10 @@ screen time_loop_popup():
         xfill True
         yfill True
         background Solid("#0008")
+        hover_background Solid("#0008")
+        selected_idle_background Solid("#0008")
+        selected_hover_background Solid("#0008")
+        foreground None
         action Return()
 
         text _("Loop [time_loop_count]"):

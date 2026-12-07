@@ -119,6 +119,11 @@ style cs_bonus:
 style cs_label_button:
     background None
     hover_background None
+    insensitive_background None
+    selected_idle_background None
+    selected_hover_background None
+    selected_insensitive_background None
+    foreground None
     xpadding 0
     ypadding 0
     left_padding 0
@@ -129,6 +134,11 @@ style cs_label_button:
 style cs_bonus_button:
     background None
     hover_background None
+    insensitive_background None
+    selected_idle_background None
+    selected_hover_background None
+    selected_insensitive_background None
+    foreground None
     xpadding 0
     ypadding 0
     left_padding 0

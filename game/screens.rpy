@@ -71,9 +71,18 @@ style vslider:
     thumb "gui/slider/vertical_[prefix_]thumb.png"
 
 
+define gui.character_frame = Frame(
+    Composite(
+        (600, 600),
+        (0, 0), "gui/frame_background.png",
+        (0, 0), DynamicImage("gui/frame_[frame_character]_fg.png")
+    ),
+    90, 90
+)
+
 style frame:
-    padding gui.frame_borders.padding
-    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+    padding (90, 90, 90, 90)
+    background gui.character_frame
 
 
 
@@ -131,11 +140,11 @@ style namebox_label is say_label
 
 style window:
     xalign 0.5
-    xfill True
+    xsize gui.textbox_width
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background gui.character_frame
 
 style namebox:
     xpos gui.name_xpos
@@ -1197,8 +1206,8 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
+    background gui.character_frame
+    padding (90, 90, 90, 90)
     xalign .5
     yalign .5
 

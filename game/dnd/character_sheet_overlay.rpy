@@ -8,8 +8,8 @@ screen character_sheet_overlay():
             xpos 20
             ypos 20
             xminimum 300
-            background Frame(Solid("#2f2f2fcc"), 6, 6)
-            padding (24, 24)
+            background gui.character_frame
+            padding (90, 90)
 
             vbox:
                 spacing 4

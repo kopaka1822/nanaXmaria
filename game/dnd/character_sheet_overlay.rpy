@@ -2,7 +2,7 @@
 default show_character_sheet_overlay = False
 
 screen character_sheet_overlay():
-    zorder 400
+    zorder 150
     if show_character_sheet_overlay:
         frame:
             xpos 20

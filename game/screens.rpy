@@ -221,6 +221,7 @@ style input:
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
 screen choice(items):
+    zorder 175
     style_prefix "choice"
 
     vbox:
@@ -1275,6 +1276,8 @@ style confirm_prompt_text:
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
+    xsize 320
+    ysize 80
     background gui.button_idle_image
     hover_background gui.button_hover_image
     insensitive_background gui.button_idle_image

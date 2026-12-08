@@ -121,7 +121,7 @@ define gui.button_width = None
 define gui.button_height = None
 
 ## The borders on each side of the button, in left, top, right, bottom order.
-define gui.button_borders = Borders(130, 15, 130, 15)
+define gui.button_borders = Borders(65, 15, 65, 15)
 
 ## If True, the background image will be tiled. If False, the background image
 ## will be linearly scaled.
@@ -152,30 +152,8 @@ define gui.button_character_foreground = Frame(
 )
 
 
-## These variables override settings for different kinds of buttons. Please see
-## the gui documentation for the kinds of buttons available, and what each is
-## used for.
-##
-## These customizations are used by the default interface:
-
-define gui.radio_button_borders = Borders(27, 15, 15, 15)
-
-define gui.check_button_borders = Borders(27, 15, 15, 15)
-
-define gui.confirm_button_text_xalign = 0.5
-
-define gui.page_button_borders = Borders(15, 15, 15, 15)
-
-
-define gui.quick_button_borders = Borders(65, 15, 65, 15)
-define gui.slider_button_borders = Borders(15, 15, 15, 15)
-define gui.quick_button_text_size = 21
-define gui.quick_button_text_idle_color = gui.idle_small_color
-define gui.quick_button_text_selected_color = gui.accent_color
-
-## You can also add your own customizations, by adding properly-named variables.
-## For example, you can uncomment the following line to set the width of a
-## navigation button.
+## Button variants inherit these defaults. Define a variant-specific width or
+## height below only when its layout needs to differ.
 
 # define gui.navigation_button_width = 250
 
@@ -185,15 +163,6 @@ define gui.quick_button_text_selected_color = gui.accent_color
 ## Choice buttons are used in the in-game menus.
 
 define gui.choice_button_width = 1185
-define gui.choice_button_height = None
-define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(65, 15, 65, 15)
-define gui.choice_button_text_font = gui.text_font
-define gui.choice_button_text_size = gui.text_size
-define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#888888'
-define gui.choice_button_text_hover_color = "#ffffff"
-define gui.choice_button_text_insensitive_color = '#8888887f'
 
 
 ## File Slot Buttons ###########################################################
@@ -205,12 +174,6 @@ define gui.choice_button_text_insensitive_color = '#8888887f'
 ## The save slot button.
 define gui.slot_button_width = 414
 define gui.slot_button_height = 309
-define gui.slot_button_borders = Borders(15, 15, 15, 15)
-define gui.slot_button_text_size = 21
-define gui.slot_button_text_xalign = 0.5
-define gui.slot_button_text_idle_color = gui.idle_small_color
-define gui.slot_button_text_selected_idle_color = gui.selected_color
-define gui.slot_button_text_selected_hover_color = gui.hover_color
 
 ## The width and height of thumbnails used by the save slots.
 define config.thumbnail_width = 384

@@ -236,11 +236,12 @@ screen choice(items):
 
 
 style choice_button is gui_button:
-    properties gui.button_properties("choice_button")
-    background gui.button_idle_image
+    xsize gui.choice_button_width
 
 style choice_button_text is button_text:
-    properties gui.text_properties("choice_button")
+    xalign 0.5
+    text_align 0.5
+    textalign 0.5
 
 
 ## Quick Menu screen ###########################################################
@@ -285,15 +286,6 @@ style quick_button_text is button_text
 style quick_menu:
     xalign 0.5
     yalign 1.0
-
-style quick_button:
-    properties gui.button_properties("quick_button")
-    background gui.button_idle_image
-    hover_background gui.button_hover_image
-
-style quick_button_text:
-    properties gui.text_properties("quick_button")
-
 
 ################################################################################
 ## Main and Game Menu Screens
@@ -735,18 +727,8 @@ style page_button_text is gui_button_text
 
 style slot_button is gui_button
 style slot_button_text is gui_button_text
-style page_button:
-    properties gui.button_properties("page_button")
-    background gui.button_idle_image
-
-style page_button_text:
-    properties gui.text_properties("page_button")
-
 style slot_button:
     properties gui.button_properties("slot_button")
-
-style slot_button_text:
-    properties gui.text_properties("slot_button")
 
 
 ## Preferences screen ##########################################################
@@ -799,34 +781,20 @@ style radio_vbox:
     spacing gui.pref_button_spacing
 
 style radio_button:
-    properties gui.button_properties("radio_button")
-    background gui.button_idle_image
     foreground "gui/button/radio_[prefix_]foreground.png"
-
-style radio_button_text:
-    properties gui.text_properties("radio_button")
 
 style check_vbox:
     spacing gui.pref_button_spacing
 
 style check_button:
-    properties gui.button_properties("check_button")
-    background gui.button_idle_image
     foreground "gui/button/check_[prefix_]foreground.png"
-
-style check_button_text:
-    properties gui.text_properties("check_button")
 
 style slider_slider:
     xsize 525
 
 style slider_button:
-    properties gui.button_properties("slider_button")
     yalign 0.5
     left_margin 15
-
-style slider_button_text:
-    properties gui.text_properties("slider_button")
 
 style slider_vbox:
     xsize 675
@@ -1034,9 +1002,6 @@ style help_text is gui_text
 style help_button:
     xmargin 12
 
-style help_button_text:
-    properties gui.text_properties("help_button")
-
 style help_label:
     xsize 375
     right_padding 30
@@ -1098,23 +1063,10 @@ screen confirm(message, yes_action, no_action):
     key "game_menu" action no_action
 
 
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
-
-style confirm_button:
-    properties gui.button_properties("confirm_button")
+style confirm_button is gui_button:
     xsize 200
-    background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
-
-style confirm_button_text:
-    properties gui.text_properties("confirm_button")
+style confirm_button_text is gui_button_text
 
 
 ## Skip indicator screen #######################################################
@@ -1314,13 +1266,8 @@ style nvl_thought:
     layout ("subtitle" if gui.nvl_text_xalign else "tex")
 
 style nvl_button:
-    properties gui.button_properties("nvl_button")
     xpos gui.nvl_button_xpos
     xanchor gui.nvl_button_xalign
-    background gui.button_idle_image
-
-style nvl_button_text:
-    properties gui.text_properties("nvl_button")
 
 
 ## Bubble screen ###############################################################

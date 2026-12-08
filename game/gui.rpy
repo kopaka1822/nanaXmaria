@@ -98,8 +98,8 @@ define gui.textbox_height = 278
 define gui.textbox_width = 1400
 define gui.textbox_yalign = 0.95
 # Namebox
-define gui.name_xpos = 110
-define gui.name_ypos = 20
+define gui.name_xpos = 100
+define gui.name_ypos = 10
 define gui.name_xalign = 0.0 # left aligned name
 define gui.namebox_width = None
 define gui.namebox_height = None

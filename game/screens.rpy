@@ -82,15 +82,15 @@ style vslider:
 
 define gui.character_frame = Frame(
     Composite(
-        (600, 600),
+        (300, 300),
         (0, 0), "gui/frame_background.png",
         (0, 0), DynamicImage("gui/frame_[frame_character]_fg.png")
     ),
-    90, 90
+    45, 45
 )
 
 style frame:
-    padding (90, 90, 90, 90)
+    padding (45, 45, 45, 45)
     background gui.character_frame
 
 
@@ -1157,7 +1157,7 @@ style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
     background gui.character_frame
-    padding (90, 90, 90, 90)
+    padding (45, 45, 45, 45)
     xalign .5
     yalign .5
 
@@ -1167,8 +1167,7 @@ style confirm_prompt_text:
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
-    xsize 320
-    ysize 80
+    xsize 200
     background gui.button_idle_image
     hover_background gui.button_hover_image
     insensitive_background gui.button_idle_image
@@ -1176,6 +1175,7 @@ style confirm_button:
     selected_hover_background gui.button_selected_image
     selected_insensitive_background gui.button_selected_image
     foreground gui.button_character_foreground
+
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")

@@ -9,7 +9,7 @@ screen character_sheet_overlay():
             ypos 20
             xminimum 300
             background gui.character_frame
-            padding (90, 90)
+            padding (45, 45)
 
             vbox:
                 spacing 4

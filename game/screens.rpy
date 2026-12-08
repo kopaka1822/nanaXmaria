@@ -35,6 +35,8 @@ style button:
     selected_insensitive_background gui.button_selected_image
     foreground gui.button_character_foreground
 
+style gui_button is button
+
 style button_text is gui_text:
     properties gui.text_properties("button")
     yalign 0.5
@@ -227,8 +229,6 @@ screen choice(items):
 
 
 style choice_vbox is vbox
-style choice_button is button
-style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
@@ -237,17 +237,11 @@ style choice_vbox:
 
     spacing gui.choice_spacing
 
-style choice_button is default:
+style choice_button is gui_button:
     properties gui.button_properties("choice_button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
-style choice_button_text is default:
+style choice_button_text is button_text:
     properties gui.text_properties("choice_button")
 
 
@@ -287,7 +281,7 @@ init python:
 default quick_menu = True
 
 style quick_menu is hbox
-style quick_button is default
+style quick_button is gui_button
 style quick_button_text is button_text
 
 style quick_menu:
@@ -297,12 +291,6 @@ style quick_menu:
 style quick_button:
     properties gui.button_properties("quick_button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
@@ -311,51 +299,6 @@ style quick_button_text:
 ################################################################################
 ## Main and Game Menu Screens
 ################################################################################
-
-## Navigation screen ###########################################################
-##
-## This screen provides navigation from the main menu.
-
-screen navigation():
-
-    vbox:
-        style_prefix "navigation"
-
-        xalign 0.5
-        yalign 0.5
-
-        spacing gui.navigation_spacing
-
-        textbutton _("Start") action Start()
-        textbutton _("Load") action ShowMenu("load")
-        textbutton _("Settings") action ShowMenu("settings")
-        textbutton _("Gallery") action Notify(_("Coming Soon"))
-
-        if not renpy.variant("mobile"):
-            textbutton _("Quit") action Quit(confirm=not main_menu)
-
-
-style navigation_button is gui_button
-style navigation_button_text is gui_button_text
-
-style navigation_button:
-    size_group "navigation"
-    properties gui.button_properties("navigation_button")
-    xsize 300
-    ysize 80
-    background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
-
-style navigation_button_text:
-    properties gui.text_properties("navigation_button")
-    xalign 0.5
-    textalign 0.5
-
 
 ## Main Menu screen ############################################################
 ##
@@ -370,7 +313,17 @@ screen main_menu():
 
     add Solid("#000000")
 
-    use navigation
+    vbox:
+        style "menu_vbox"
+        style_prefix "menu"
+
+        textbutton _("Start") action Start()
+        textbutton _("Load") action ShowMenu("load")
+        textbutton _("Settings") action ShowMenu("settings")
+        textbutton _("Gallery") action Notify(_("Coming Soon"))
+
+        if not renpy.variant("mobile"):
+            textbutton _("Quit") action Quit(confirm=not main_menu)
 
     if gui.show_name:
 
@@ -392,6 +345,24 @@ style main_menu_vbox is vbox
 style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
+
+style menu_button is gui_button
+style menu_button_text is button_text
+
+style menu_vbox is vbox:
+    xalign 0.5
+    yalign 0.5
+    spacing 20
+
+style menu_button:
+    size_group "menu"
+    xsize 450
+    ysize 80
+
+
+style menu_button_text:
+    xalign 0.5
+    textalign 0.5
 
 style main_menu_vbox:
     xalign 0.5
@@ -479,8 +450,8 @@ style game_menu_scrollbar is gui_vscrollbar
 style game_menu_label is gui_label
 style game_menu_label_text is gui_label_text
 
-style return_button is navigation_button
-style return_button_text is navigation_button_text
+style return_button is menu_button
+style return_button_text is menu_button_text
 
 style game_menu_outer_frame:
     xfill True
@@ -654,11 +625,11 @@ screen settings(initial_tab="general"):
                             text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
-style settings_tab_button is navigation_button:
+style settings_tab_button is menu_button:
     xsize 300
     ysize 70
 
-style settings_tab_button_text is navigation_button_text
+style settings_tab_button_text is menu_button_text
 
 style settings_section_heading is gui_label_text:
     size gui.label_text_size
@@ -819,12 +790,6 @@ style page_label_text:
 style page_button:
     properties gui.button_properties("page_button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
 style page_button_text:
     properties gui.text_properties("page_button")
@@ -892,11 +857,6 @@ style radio_vbox:
 style radio_button:
     properties gui.button_properties("radio_button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
     foreground "gui/button/radio_[prefix_]foreground.png"
 
 style radio_button_text:
@@ -908,11 +868,6 @@ style check_vbox:
 style check_button:
     properties gui.button_properties("check_button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
     foreground "gui/button/check_[prefix_]foreground.png"
 
 style check_button_text:
@@ -1133,15 +1088,7 @@ style help_label_text is gui_label_text
 style help_text is gui_text
 
 style help_button:
-    properties gui.button_properties("help_button")
     xmargin 12
-    background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
 style help_button_text:
     properties gui.text_properties("help_button")
@@ -1443,12 +1390,6 @@ style nvl_button:
     xpos gui.nvl_button_xpos
     xanchor gui.nvl_button_xalign
     background gui.button_idle_image
-    hover_background gui.button_hover_image
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
 
 style nvl_button_text:
     properties gui.text_properties("nvl_button")

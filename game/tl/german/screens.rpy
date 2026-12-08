@@ -44,6 +44,24 @@
     old "Preferences"
     new "Einstellungen"
 
+    old "Settings"
+    new "Einstellungen"
+
+    old "General"
+    new "Allgemein"
+
+    old "Controls"
+    new "Steuerung"
+
+    old "Gallery"
+    new "Galerie"
+
+    old "Coming Soon"
+    new "Demnächst verfügbar"
+
+    old "Language"
+    new "Sprache"
+
     # game/screens.rpy:316
     old "End Replay"
     new "Wiedergabe beenden"
@@ -219,6 +237,9 @@
     # game/screens.rpy:1026
     old "Accesses the game menu."
     new "Öffnet das Spielmenü."
+
+    old "Opens dialogue history."
+    new "Öffnet den Dialogverlauf."
 
     # game/screens.rpy:1029
     old "Ctrl"

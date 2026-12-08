@@ -143,13 +143,12 @@ define gui.button_text_insensitive_color = gui.insensitive_color
 ## is right).
 define gui.button_text_xalign = 0.0
 
-define gui.button_idle_image = Frame("gui/button_idle_background.png", 130, 0)
-define gui.button_hover_image = Frame("gui/button_hover_background.png", 130, 0)
-define gui.button_selected_image = Frame("gui/button_selected_background.png", 130, 0)
+define gui.button_idle_image = Frame("gui/button_idle_background.png", 65, 0)
+define gui.button_hover_image = Frame("gui/button_hover_background.png", 65, 0)
+define gui.button_selected_image = Frame("gui/button_selected_background.png", 65, 0)
 define gui.button_character_foreground = Frame(
     DynamicImage("gui/button_[frame_character]_fg.png"),
-    130,
-    0
+    65, 0
 )
 
 
@@ -167,7 +166,8 @@ define gui.confirm_button_text_xalign = 0.5
 
 define gui.page_button_borders = Borders(15, 15, 15, 15)
 
-define gui.quick_button_borders = Borders(15, 15, 15, 15)
+
+define gui.quick_button_borders = Borders(65, 15, 65, 15)
 define gui.slider_button_borders = Borders(15, 15, 15, 15)
 define gui.quick_button_text_size = 21
 define gui.quick_button_text_idle_color = gui.idle_small_color
@@ -187,7 +187,7 @@ define gui.quick_button_text_selected_color = gui.accent_color
 define gui.choice_button_width = 1185
 define gui.choice_button_height = None
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(150, 15, 150, 15)
+define gui.choice_button_borders = Borders(65, 15, 65, 15)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5

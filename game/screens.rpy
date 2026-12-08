@@ -93,6 +93,7 @@ style frame:
     padding (45, 45, 45, 45)
     background gui.character_frame
 
+style gui_frame is frame
 
 
 ################################################################################
@@ -224,18 +225,15 @@ screen choice(items):
     style_prefix "choice"
 
     vbox:
+        style "vbox"
+        xalign 0.5
+        ypos 405
+        yanchor 0.5
+        spacing gui.choice_spacing
+
         for i in items:
             textbutton i.caption action i.action
 
-
-style choice_vbox is vbox
-
-style choice_vbox:
-    xalign 0.5
-    ypos 405
-    yanchor 0.5
-
-    spacing gui.choice_spacing
 
 style choice_button is gui_button:
     properties gui.button_properties("choice_button")
@@ -291,6 +289,7 @@ style quick_menu:
 style quick_button:
     properties gui.button_properties("quick_button")
     background gui.button_idle_image
+    hover_background gui.button_hover_image
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
@@ -314,8 +313,11 @@ screen main_menu():
     add Solid("#000000")
 
     vbox:
-        style "menu_vbox"
+        style "vbox"
         style_prefix "menu"
+        xalign 0.5
+        yalign 0.5
+        spacing 20
 
         textbutton _("Start") action Start()
         textbutton _("Load") action ShowMenu("load")
@@ -328,31 +330,25 @@ screen main_menu():
     if gui.show_name:
 
         vbox:
-            style "main_menu_vbox"
             xalign 0.5
             yalign 0.18
 
             text "[config.name!t]":
-                style "main_menu_title"
+                style "main_menu_text"
+                properties gui.text_properties("title")
                 xalign 0.5
 
             text "[config.version]":
-                style "main_menu_version"
+                style "main_menu_text"
+                properties gui.text_properties("version")
                 xalign 0.5
 
 
-style main_menu_vbox is vbox
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
+style main_menu_text is gui_text:
+    properties gui.text_properties("main_menu", accent=True)
 
 style menu_button is gui_button
 style menu_button_text is button_text
-
-style menu_vbox is vbox:
-    xalign 0.5
-    yalign 0.5
-    spacing 20
 
 style menu_button:
     size_group "menu"
@@ -363,20 +359,6 @@ style menu_button:
 style menu_button_text:
     xalign 0.5
     textalign 0.5
-
-style main_menu_vbox:
-    xalign 0.5
-    yalign 0.18
-
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
-
-style main_menu_version:
-    properties gui.text_properties("version")
-
 
 ## Game Menu screen ############################################################
 ##
@@ -394,14 +376,26 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     add gui.game_menu_background
 
     frame:
-        style "game_menu_outer_frame"
+        style "empty"
+        xfill True
+        yfill True
+        left_padding 80
+        right_padding 80
+        bottom_padding 120
+        top_padding 180
+        background None
 
         frame:
-            style "game_menu_content_frame"
+            style "empty"
+            xfill True
+            yfill True
 
             if scroll == "viewport":
 
                 viewport:
+                    style "gui_viewport"
+                    xfill True
+                    yfill True
                     yinitial yinitial
                     scrollbars "vertical"
                     mousewheel True
@@ -430,11 +424,22 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 transclude
 
     textbutton _("Return"):
-        style "return_button"
+        style "menu_button"
 
         action Return()
+        xalign 0.5
+        yalign 1.0
+        yoffset -45
 
-    label title
+    label title:
+        style "gui_label"
+        xalign 0.5
+        ysize 180
+        text_size 75
+        text_color gui.accent_color
+        text_yalign 0.5
+        text_xalign 0.5
+        text_textalign 0.5
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
@@ -442,53 +447,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         key "game_menu" action Return()
 
 
-style game_menu_outer_frame is empty
-style game_menu_content_frame is empty
-style game_menu_viewport is gui_viewport
 style game_menu_scrollbar is gui_vscrollbar
-
-style game_menu_label is gui_label
-style game_menu_label_text is gui_label_text
-
-style return_button is menu_button
-style return_button_text is menu_button_text
-
-style game_menu_outer_frame:
-    xfill True
-    yfill True
-    left_padding 80
-    right_padding 80
-    bottom_padding 120
-    top_padding 180
-    background None
-
-style game_menu_content_frame:
-    xfill True
-    yfill True
-
-style game_menu_viewport:
-    xfill True
-    yfill True
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
-
-style game_menu_label:
-    xalign 0.5
-    ysize 180
-
-style game_menu_label_text:
-    size 75
-    color gui.accent_color
-    yalign 0.5
-    xalign 0.5
-    textalign 0.5
-
-style return_button:
-    xalign 0.5
-    yalign 1.0
-    yoffset -45
-
 
 ## Settings screen ############################################################
 ##
@@ -593,7 +555,7 @@ screen settings(initial_tab="general"):
                                 null height gui.pref_spacing
                                 textbutton _("Mute All"):
                                     action Preference("all mute", "toggle")
-                                    style "mute_all_button"
+                                    style "check_button"
 
                     elif tab == "controls":
 
@@ -616,7 +578,11 @@ screen settings(initial_tab="general"):
                             style_prefix "about"
                             xalign 0.5
 
-                            label "[config.name!t]"
+                            label "[config.name!t]":
+                                style "gui_label"
+                                text_size gui.label_text_size
+                                text_xalign 0.5
+                                text_textalign 0.5
                             text _("Version [config.version!t]\n")
 
                             if gui.about:
@@ -636,15 +602,7 @@ style settings_section_heading is gui_label_text:
     xalign 0.5
     textalign 0.5
 
-style about_label is gui_label
-style about_label_text is gui_label_text
 style about_text is gui_text
-
-style about_label_text:
-    size gui.label_text_size
-    xalign 0.5
-    textalign 0.5
-
 
 screen about():
 
@@ -690,15 +648,20 @@ screen file_slots(title):
 
             ## The page name, which can be edited by clicking on a button.
             button:
-                style "page_label"
+                style "gui_label"
 
                 key_events True
+                xpadding 75
+                ypadding 5
                 xalign 0.5
                 action page_name_value.Toggle()
 
                 input:
-                    style "page_label_text"
+                    style "gui_label_text"
                     value page_name_value
+                    textalign 0.5
+                    layout "subtitle"
+                    hover_color gui.hover_color
 
             ## The grid of file slots.
             grid gui.file_slot_cols gui.file_slot_rows:
@@ -721,10 +684,10 @@ screen file_slots(title):
                         add FileScreenshot(slot) xalign 0.5
 
                         text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
-                            style "slot_time_text"
+                            style "slot_button_text"
 
                         text FileSaveName(slot):
-                            style "slot_name_text"
+                            style "slot_button_text"
 
                         key "save_delete" action FileDelete(slot)
 
@@ -767,26 +730,11 @@ screen file_slots(title):
                             xalign 0.5
 
 
-style page_label is gui_label
-style page_label_text is gui_label_text
 style page_button is gui_button
 style page_button_text is gui_button_text
 
 style slot_button is gui_button
 style slot_button_text is gui_button_text
-style slot_time_text is slot_button_text
-style slot_name_text is slot_button_text
-
-style page_label:
-    xpadding 75
-    ypadding 5
-    xalign 0.5
-
-style page_label_text:
-    textalign 0.5
-    layout "subtitle"
-    hover_color gui.hover_color
-
 style page_button:
     properties gui.button_properties("page_button")
     background gui.button_idle_image
@@ -836,10 +784,6 @@ style slider_label_text is pref_label_text
 style slider_slider is gui_slider
 style slider_button is gui_button
 style slider_button_text is gui_button_text
-style slider_pref_vbox is pref_vbox
-
-style mute_all_button is check_button
-style mute_all_button_text is check_button_text
 
 style pref_label:
     top_margin gui.pref_spacing
@@ -1128,6 +1072,9 @@ screen confirm(message, yes_action, no_action):
     add "gui/overlay/confirm.png"
 
     frame:
+        style "gui_frame"
+        xalign .5
+        yalign .5
 
         vbox:
             xalign .5
@@ -1135,8 +1082,10 @@ screen confirm(message, yes_action, no_action):
             spacing 45
 
             label _(message):
-                style "confirm_prompt"
+                style "gui_prompt"
                 xalign 0.5
+                text_textalign 0.5
+                text_layout "subtitle"
 
             hbox:
                 xalign 0.5
@@ -1149,21 +1098,8 @@ screen confirm(message, yes_action, no_action):
     key "game_menu" action no_action
 
 
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
 style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
-
-style confirm_frame:
-    background gui.character_frame
-    padding (45, 45, 45, 45)
-    xalign .5
-    yalign .5
-
-style confirm_prompt_text:
-    textalign 0.5
-    layout "subtitle"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
@@ -1194,15 +1130,22 @@ screen skip_indicator():
     style_prefix "skip"
 
     frame:
+        style "empty"
+        ypos gui.skip_ypos
+        background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
+        padding gui.skip_frame_borders.padding
 
         hbox:
             spacing 9
 
             text _("Skipping")
 
-            text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
+            text "▸" at delayed_blink(0.0, 1.0):
+                font "DejaVuSans.ttf"
+            text "▸" at delayed_blink(0.2, 1.0):
+                font "DejaVuSans.ttf"
+            text "▸" at delayed_blink(0.4, 1.0):
+                font "DejaVuSans.ttf"
 
 
 ## This transform is used to blink the arrows one after another.
@@ -1219,23 +1162,14 @@ transform delayed_blink(delay, cycle):
         repeat
 
 
-style skip_frame is empty
 style skip_text is gui_text
 style skip_triangle is skip_text
-
-style skip_frame:
-    ypos gui.skip_ypos
-    background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
-    padding gui.skip_frame_borders.padding
 
 style skip_text:
     size gui.notify_text_size
 
 style skip_triangle:
-    ## We have to use a font that has the BLACK RIGHT-POINTING SMALL TRIANGLE
-    ## glyph in it.
     font "DejaVuSans.ttf"
-
 
 ## Notify screen ###############################################################
 ##
@@ -1250,7 +1184,14 @@ screen notify(message):
     style_prefix "notify"
 
     frame at notify_appear:
-        text "[message!tq]"
+        style "empty"
+        ypos gui.notify_ypos
+        background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
+        padding gui.notify_frame_borders.padding
+
+        text "[message!tq]":
+            style "gui_text"
+            properties gui.text_properties("notify")
 
     timer 3.25 action Hide('notify')
 
@@ -1261,19 +1202,6 @@ transform notify_appear:
         linear .25 alpha 1.0
     on hide:
         linear .5 alpha 0.0
-
-
-style notify_frame is empty
-style notify_text is gui_text
-
-style notify_frame:
-    ypos gui.notify_ypos
-
-    background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
-    padding gui.notify_frame_borders.padding
-
-style notify_text:
-    properties gui.text_properties("notify")
 
 
 ## NVL screen ##################################################################
@@ -1344,7 +1272,7 @@ style nvl_entry is default
 style nvl_label is say_label
 style nvl_dialogue is say_dialogue
 
-style nvl_button is button
+style nvl_button is gui_button
 style nvl_button_text is button_text
 
 style nvl_window:

@@ -5,11 +5,10 @@ screen character_sheet_overlay():
     zorder 150
     if show_character_sheet_overlay:
         frame:
+            style "gui_frame"
             xpos 20
             ypos 20
             xminimum 300
-            background gui.character_frame
-            padding (45, 45)
 
             vbox:
                 spacing 4

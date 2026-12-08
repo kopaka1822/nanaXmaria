@@ -14,12 +14,6 @@ transform test_dice_shake:
     xoffset 0
     yoffset 0
 
-style cs_popup_label:
-    size 28
-    color "#dddddd"
-    min_width 100
-    bold True
-
 screen test_result_popup(message, success, roll_value, bonus_tooltip=""):
     zorder 400
     modal False
@@ -65,8 +59,9 @@ screen test_result_popup(message, success, roll_value, bonus_tooltip=""):
                 textbutton "[message[0]!t] [message[1]!t] {color=#ddd}([message[2]]){/color}":
                     yalign 0.5
                     style "cs_label_button"
-                    text_style "cs_popup_label"
                     text_size 28
+                    text_min_width 100
+                    text_bold True
                     text_color result_color
                     action NullAction()
                     tooltip bonus_tooltip

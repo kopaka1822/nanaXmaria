@@ -30,10 +30,6 @@ define gui.accent_color = '#cc6600'
 ## The color used for a text button when it is neither selected nor hovered.
 define gui.idle_color = '#ffffff'
 
-## The small color is used for small text, which needs to be brighter/darker to
-## achieve the same effect.
-define gui.idle_small_color = '#ffffff'
-
 ## The color that is used for buttons and bars that are hovered.
 define gui.hover_color = '#ffffff'
 
@@ -85,18 +81,8 @@ define gui.title_text_size = 75
 
 ## Dialogue ####################################################################
 
-## The height of the textbox containing dialogue.
-define gui.textbox_height = 278
-define gui.textbox_width = 1400
-define gui.textbox_yalign = 0.95
 # Namebox
-define gui.name_xpos = 100
-define gui.name_ypos = 10
 define gui.name_xalign = 0.0 # left aligned name
-define gui.namebox_width = None
-define gui.namebox_height = None
-define gui.namebox_borders = Borders(5, 5, 5, 5)
-define gui.namebox_tile = False
 # dialogue box
 define gui.dialogue_xpos = 120
 define gui.dialogue_width = 1180
@@ -136,25 +122,7 @@ define gui.button_text_insensitive_color = gui.insensitive_color
 define gui.button_text_xalign = 0.0
 
 define gui.button_idle_image = Frame("gui/button_idle_background.png", 65, 0)
-define gui.button_hover_image = Frame("gui/button_hover_background.png", 65, 0)
 define gui.button_selected_image = Frame("gui/button_selected_background.png", 65, 0)
-define gui.button_character_foreground = Frame(
-    DynamicImage("gui/button_[frame_character]_fg.png"),
-    65, 0
-)
-
-
-## Button variants inherit these defaults. Define a variant-specific width or
-## height below only when its layout needs to differ.
-
-# define gui.navigation_button_width = 250
-
-
-## Choice Buttons ##############################################################
-##
-## Choice buttons are used in the in-game menus.
-
-define gui.choice_button_width = 1185
 
 
 ## File Slot Buttons ###########################################################
@@ -181,54 +149,19 @@ define gui.file_slot_rows = 2
 ## These variables control the positioning and spacing of various user interface
 ## elements.
 
-## The position of the left side of the navigation buttons, relative to the left
-## side of the screen.
-define gui.navigation_xpos = 60
-
-## The vertical position of the skip indicator.
-define gui.skip_ypos = 15
-
-## The vertical position of the notify screen.
-define gui.notify_ypos = 68
-
-## The spacing between menu choices.
-define gui.choice_spacing = 33
-
 ## Controls the amount of spacing between preferences.
 define gui.pref_spacing = 15
 
 ## Controls the amount of spacing between preference buttons.
 define gui.pref_button_spacing = 0
 
-## The spacing between file page buttons.
-define gui.page_spacing = 0
-
-## The spacing between file slots.
-define gui.slot_spacing = 15
-
-## The position of the main menu text.
-define gui.main_menu_text_xalign = 1.0
-
-
 ## Frames ######################################################################
 ##
 ## These variables control the look of frames that can contain user interface
 ## components when an overlay or window is not present.
 
-## Generic frames.
-define gui.frame_borders = Borders(6, 6, 6, 6)
-
-## The frame that is used as part of the confirm screen.
-define gui.confirm_frame_borders = Borders(60, 60, 60, 60)
-
-## The frame that is used as part of the skip screen.
-define gui.skip_frame_borders = Borders(24, 8, 75, 8)
-
 ## The frame that is used as part of the notify screen.
 define gui.notify_frame_borders = Borders(24, 8, 60, 8)
-
-## Should frame backgrounds be tiled?
-define gui.frame_tile = False
 
 
 ## Bars, Scrollbars, and Sliders ###############################################
@@ -252,16 +185,10 @@ define gui.slider_tile = False
 ## Horizontal borders.
 define gui.bar_borders = Borders(6, 6, 6, 6)
 define gui.scrollbar_borders = Borders(6, 6, 6, 6)
-define gui.slider_borders = Borders(6, 6, 6, 6)
 
 ## Vertical borders.
 define gui.vbar_borders = Borders(6, 6, 6, 6)
 define gui.vscrollbar_borders = Borders(6, 6, 6, 6)
-define gui.vslider_borders = Borders(6, 6, 6, 6)
-
-## What to do with unscrollable scrollbars in the game menu. "hide" hides them,
-## while None shows them.
-define gui.unscrollable = "hide"
 
 
 ## History #####################################################################
@@ -274,28 +201,3 @@ define config.history_length = 250
 ## The height of a history screen entry, or None to make the height variable at
 ## the cost of performance.
 define gui.history_height = None
-
-## Additional space to add between history screen entries.
-define gui.history_spacing = 0
-
-## The position, width, and alignment of the label giving the name of the
-## speaking character.
-define gui.history_name_xpos = 233
-define gui.history_name_ypos = 0
-define gui.history_name_width = 233
-define gui.history_name_xalign = 1.0
-
-## The position, width, and alignment of the dialogue text.
-define gui.history_text_xpos = 255
-define gui.history_text_ypos = 3
-define gui.history_text_width = 1110
-define gui.history_text_xalign = 0.0
-
-
-## Localization ################################################################
-
-## This controls where a line break is permitted. The default is suitable
-## for most languages. A list of available values can be found at https://
-## www.renpy.org/doc/html/style_properties.html#style-property-language
-
-define gui.language = "unicode"

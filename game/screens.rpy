@@ -11,7 +11,7 @@ init offset = -1
 
 style default:
     properties gui.text_properties()
-    language gui.language
+    language "unicode"
 
 style input:
     properties gui.text_properties("input", accent=True)
@@ -28,12 +28,12 @@ style gui_text:
 style button:
     properties gui.button_properties("button")
     background gui.button_idle_image
-    hover_background gui.button_hover_image
+    hover_background Frame("gui/button_hover_background.png", 65, 0)
     insensitive_background gui.button_idle_image
     selected_idle_background gui.button_selected_image
     selected_hover_background gui.button_selected_image
     selected_insensitive_background gui.button_selected_image
-    foreground gui.button_character_foreground
+    foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
 
 style gui_button is button
 
@@ -71,12 +71,12 @@ style vscrollbar:
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
+    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", Borders(6, 6, 6, 6), tile=gui.slider_tile)
     thumb "gui/slider/horizontal_[prefix_]thumb.png"
 
 style vslider:
     xsize gui.slider_size
-    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
+    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", Borders(6, 6, 6, 6), tile=gui.slider_tile)
     thumb "gui/slider/vertical_[prefix_]thumb.png"
 
 
@@ -147,20 +147,18 @@ style namebox_label is say_label
 
 style window:
     xalign 0.5
-    xsize gui.textbox_width
-    yalign gui.textbox_yalign
-    ysize gui.textbox_height
+    xsize 1400
+    yalign 0.95
+    ysize 278
 
     background gui.character_frame
 
 style namebox:
-    xpos gui.name_xpos
+    xpos 100
     xanchor gui.name_xalign
-    xsize gui.namebox_width
-    ypos gui.name_ypos
-    ysize gui.namebox_height
+    ypos 10
 
-    padding gui.namebox_borders.padding
+    padding (5, 5, 5, 5)
 
 style say_label:
     properties gui.text_properties("name", accent=True)
@@ -228,14 +226,14 @@ screen choice(items):
         xalign 0.5
         ypos 405
         yanchor 0.5
-        spacing gui.choice_spacing
+        spacing 33
 
         for i in items:
             textbutton i.caption action i.action
 
 
 style choice_button is gui_button:
-    xsize gui.choice_button_width
+    xsize 1185
 
 style choice_button_text is button_text:
     xalign 0.5
@@ -439,7 +437,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 style game_menu_scrollbar is gui_vscrollbar
 
 style game_menu_vscrollbar:
-    unscrollable gui.unscrollable
+    unscrollable "hide"
 
 ## Settings screen ############################################################
 ##
@@ -650,7 +648,7 @@ screen file_slots(title):
                 xalign 0.5
                 yalign 0.5
 
-                spacing gui.slot_spacing
+                spacing 15
 
                 for i in range(gui.file_slot_cols * gui.file_slot_rows):
 
@@ -681,7 +679,7 @@ screen file_slots(title):
                 hbox:
                     xalign 0.5
 
-                    spacing gui.page_spacing
+                    spacing 0
 
                     textbutton _("<") action FilePagePrevious()
                     key "save_page_prev" action FilePagePrevious()
@@ -784,7 +782,7 @@ screen history():
     ## Avoid predicting this screen, as it can be very large.
     predict False
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=0):
 
         style_prefix "history"
 
@@ -834,21 +832,21 @@ style history_window:
     ysize gui.history_height
 
 style history_name:
-    xpos gui.history_name_xpos
-    xanchor gui.history_name_xalign
-    ypos gui.history_name_ypos
-    xsize gui.history_name_width
+    xpos 233
+    xanchor 1.0
+    ypos 0
+    xsize 233
 
 style history_name_text:
-    min_width gui.history_name_width
-    textalign gui.history_name_xalign
+    min_width 233
+    textalign 1.0
 
 style history_text:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
+    xpos 255
+    ypos 3
     xanchor gui.history_text_xalign
-    xsize gui.history_text_width
-    min_width gui.history_text_width
+    xsize 1110
+    min_width 1110
     textalign gui.history_text_xalign
     layout ("subtitle" if gui.history_text_xalign else "tex")
 
@@ -1052,8 +1050,8 @@ screen skip_indicator():
 
     frame:
         style "empty"
-        ypos gui.skip_ypos
-        padding gui.skip_frame_borders.padding
+        ypos 15
+        padding (24, 8, 75, 8)
 
         hbox:
             spacing 9
@@ -1105,8 +1103,8 @@ screen notify(message):
 
     frame at notify_appear:
         style "empty"
-        ypos gui.notify_ypos
-        background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
+        ypos 68
+        background Frame("gui/notify.png", gui.notify_frame_borders, tile=False)
         padding gui.notify_frame_borders.padding
 
         text "[message!tq]":

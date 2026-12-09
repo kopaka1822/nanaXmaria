@@ -160,7 +160,6 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -364,8 +363,6 @@ style menu_button_text:
 screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     style_prefix "game_menu"
-
-    add gui.game_menu_background
 
     frame:
         style "empty"
@@ -1006,7 +1003,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add Solid("#00000099") # darken background
 
     frame:
         style "gui_frame"
@@ -1056,7 +1053,6 @@ screen skip_indicator():
     frame:
         style "empty"
         ypos gui.skip_ypos
-        background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
         padding gui.skip_frame_borders.padding
 
         hbox:

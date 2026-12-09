@@ -782,6 +782,8 @@ screen history():
     ## Avoid predicting this screen, as it can be very large.
     predict False
 
+    add Solid("#000000DD") # darken background
+
     use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=0):
 
         style_prefix "history"
@@ -844,11 +846,11 @@ style history_name_text:
 style history_text:
     xpos 255
     ypos 3
-    xanchor gui.history_text_xalign
+    xanchor 0.0
     xsize 1110
     min_width 1110
-    textalign gui.history_text_xalign
-    layout ("subtitle" if gui.history_text_xalign else "tex")
+    textalign 0.0
+    layout ("subtitle" if 0.0 else "tex")
 
 style history_label:
     xfill True

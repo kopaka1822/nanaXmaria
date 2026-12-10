@@ -173,22 +173,13 @@ define gui.notify_frame_borders = Borders(24, 8, 60, 8)
 
 ## The height of horizontal bars, scrollbars, and sliders. The width of vertical
 ## bars, scrollbars, and sliders.
-define gui.bar_size = 38
-define gui.scrollbar_size = 18
-define gui.slider_size = 38
+define gui.bar_size = 60
+define gui.scrollbar_size = 60
+define gui.slider_size = 60
 
 ## True if bar images should be tiled. False if they should be linearly scaled.
 define gui.bar_tile = False
-define gui.scrollbar_tile = False
 define gui.slider_tile = False
-
-## Horizontal borders.
-define gui.bar_borders = Borders(6, 6, 6, 6)
-define gui.scrollbar_borders = Borders(6, 6, 6, 6)
-
-## Vertical borders.
-define gui.vbar_borders = Borders(6, 6, 6, 6)
-define gui.vscrollbar_borders = Borders(6, 6, 6, 6)
 
 
 ## History #####################################################################

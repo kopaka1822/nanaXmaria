@@ -53,31 +53,43 @@ style bar:
     ysize gui.bar_size
     left_bar Frame("gui/bar_outline_filled.png", 12, 12)
     right_bar Frame("gui/bar_outline.png", 12, 12)
+    left_gutter 12
+    right_gutter 12
 
 style vbar:
     xsize gui.bar_size
-    top_bar Frame("gui/bar_outline_filled.png", 12, 12)
-    bottom_bar Frame("gui/bar_outline.png", 12, 12)
+    top_bar Frame(Transform("gui/bar_outline_filled.png", rotate=90, rotate_pad=False), 12, 12)
+    bottom_bar Frame(Transform("gui/bar_outline.png", rotate=90, rotate_pad=False), 12, 12)
+    top_gutter 12
+    bottom_gutter 12
 
 style scrollbar:
     ysize gui.scrollbar_size
-    base_bar Frame("gui/bar_outline.png", 8, 8)
-    thumb Frame("gui/bar_inside.png", 12, 12)
+    base_bar Frame("gui/bar_outline.png", 12, 12)
+    thumb Frame("gui/bar_inside_outlined.png", 12, 12)
+    left_gutter 8
+    right_gutter 8
 
 style vscrollbar:
     xsize gui.scrollbar_size
-    base_bar Frame("gui/bar_outline.png", 8, 8)
-    thumb Frame("gui/bar_inside.png", 12, 12)
+    base_bar Frame(Transform("gui/bar_outline.png", rotate=90, rotate_pad=False), 12, 12)
+    thumb Frame(Transform("gui/bar_inside_outlined.png", rotate=90, rotate_pad=False), 12, 12)
+    top_gutter 8
+    bottom_gutter 8
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/bar_outline.png", 8, 8)
-    thumb Frame("gui/bar_inside.png", 12, 12)
+    base_bar Frame("gui/bar_outline.png", 12, 12)
+    thumb Frame("gui/bar_inside_outlined.png", 12, 12)
+    left_gutter 8
+    right_gutter 8
 
 style vslider:
     xsize gui.slider_size
-    base_bar Frame("gui/bar_outline.png", 8, 8)
-    thumb Frame("gui/bar_inside.png", 12, 12)
+    base_bar Frame(Transform("gui/bar_outline.png", rotate=90, rotate_pad=False), 12, 12)
+    thumb Frame(Transform("gui/bar_inside_outlined.png", rotate=90, rotate_pad=False), 12, 12)
+    top_gutter 8
+    bottom_gutter 8
 
 
 define gui.character_frame = Frame(

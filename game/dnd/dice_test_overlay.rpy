@@ -20,9 +20,9 @@ screen dice_test_overlay():
 
     frame:
         xpos 0
-        yalign 0.95
+        ypos gui.bottom_ui_ypos
         xsize 270
-        ysize 278
+        ysize gui.bottom_ui_ysize
         padding (45, 45)
         background gui.character_frame
 
@@ -43,9 +43,9 @@ screen test_result_popup(skill_name, test_result, success, roll_value, roll_rati
     fixed:
         at test_popup_fade
         xpos 0
-        yalign 0.95
+        ypos gui.bottom_ui_ypos
         xsize 270
-        ysize 278
+        ysize gui.bottom_ui_ysize
 
         vbox:
             xalign 0.5

@@ -163,8 +163,8 @@ style namebox_label is say_label
 style window:
     xalign 0.5
     xsize 1200
-    yalign 0.95
-    ysize 278
+    ypos gui.bottom_ui_ypos
+    ysize gui.bottom_ui_ysize
 
     background gui.character_frame
 
@@ -302,9 +302,9 @@ style quick_menu is frame
 
 style quick_menu:
     xalign 1.0
-    yalign 0.95
+    ypos gui.bottom_ui_ypos
     xsize 450
-    ysize 278
+    ysize gui.bottom_ui_ysize
     padding (45, 45, 45, 45)
     background gui.character_frame
 

@@ -85,6 +85,8 @@ define gui.dialogue_xpos = 70
 define gui.dialogue_width = 1100
 define gui.dialogue_ypos = 75
 define gui.dialogue_text_xalign = 0.0
+define gui.bottom_ui_ypos = 790
+define gui.bottom_ui_ysize = 290
 
 ## Buttons #####################################################################
 ##

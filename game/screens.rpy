@@ -169,7 +169,7 @@ style window:
     background gui.character_frame
 
 style namebox:
-    xpos 100
+    xpos 50
     xanchor gui.name_xalign
     ypos 10
 
@@ -277,7 +277,8 @@ screen quick_menu():
             grid 3 3:
                 xalign 0.5
                 yalign 0.5
-                spacing 0
+                xspacing 0
+                yspacing 20
 
                 textbutton _("Back") action Rollback()
                 textbutton _("Q.Save") action QuickSave()

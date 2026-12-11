@@ -81,7 +81,7 @@ define gui.notify_text_size = 24
 # Namebox
 define gui.name_xalign = 0.0 # left aligned name
 # dialogue box
-define gui.dialogue_xpos = 120
+define gui.dialogue_xpos = 70
 define gui.dialogue_width = 1100
 define gui.dialogue_ypos = 75
 define gui.dialogue_text_xalign = 0.0
@@ -90,10 +90,6 @@ define gui.dialogue_text_xalign = 0.0
 ##
 ## These variables, along with the image files in gui/button, control aspects of
 ## how buttons are displayed.
-
-## The width and height of a button, in pixels. If None, Ren'Py computes a size.
-define gui.button_width = None
-define gui.button_height = None
 
 ## The borders on each side of the button, in left, top, right, bottom order.
 define gui.button_borders = Borders(65, 15, 65, 15)

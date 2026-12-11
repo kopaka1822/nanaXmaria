@@ -162,11 +162,17 @@ init -90 python:
                 cs_mark_ability_highlight(self.name, ability_handle, 5.0)
 
                 # show popup with result
-                ability_display = get_ability_display(ability_handle)
-                result_text = (ability_display, _("succeeded") if success else _("failed"), "{}/{}".format(raw+mod, dc))
                 bonus_breakdown = self._build_roll_bonus_breakdown(BUFF_TARGET_ABILITY, ability_handle, mod)
                 renpy.hide_screen("test_result_popup")
-                renpy.show_screen("test_result_popup", message=result_text, success=success, roll_value=raw, bonus_tooltip=bonus_breakdown)
+                renpy.show_screen(
+                    "test_result_popup",
+                    skill_name=ability_display,
+                    test_result=_("succeeded") if success else _("failed"),
+                    success=success,
+                    roll_value=raw,
+                    roll_ratio="{}/{}".format(raw + mod, dc),
+                    bonus_tooltip=bonus_breakdown
+                )
 
             return success
 
@@ -199,11 +205,17 @@ init -90 python:
                 cs_mark_skill_highlight(self.name, skill_handle, 5.0)
 
                 # show popup with result
-                skill_display = get_skill_display(skill_handle)
-                result_text = (skill_display, _("succeeded") if success else _("failed"), "{}/{}".format(raw+mod, dc))
                 bonus_breakdown = self._build_roll_bonus_breakdown(BUFF_TARGET_SKILL, skill_handle, mod)
                 renpy.hide_screen("test_result_popup")
-                renpy.show_screen("test_result_popup", message=result_text, success=success, roll_value=raw, bonus_tooltip=bonus_breakdown)
+                renpy.show_screen(
+                    "test_result_popup",
+                    skill_name=skill_display,
+                    test_result=_("succeeded") if success else _("failed"),
+                    success=success,
+                    roll_value=raw,
+                    roll_ratio="{}/{}".format(raw + mod, dc),
+                    bonus_tooltip=bonus_breakdown
+                )
 
             return success
 

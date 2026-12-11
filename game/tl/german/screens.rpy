@@ -1,4 +1,6 @@
 ﻿translate german strings:
+    old "Intertwined Fate"
+    new "Verflochtenes Schicksal"
 
     # game/screens.rpy:249
     old "Back"

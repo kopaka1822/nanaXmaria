@@ -8,7 +8,7 @@ screen character_sheet_overlay():
             style "gui_frame"
             xpos 20
             ypos 20
-            xminimum 300
+            xminimum 270
 
             vbox:
                 spacing 4

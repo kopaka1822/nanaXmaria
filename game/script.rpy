@@ -103,16 +103,14 @@ screen time_loop_popup():
 
     modal True
     tag day_popup
+    zorder 110
 
     on "show" action Function(push_popup_history, _("Loop %d") % time_loop_count, None, {"color": gui.accent_color})
     
     button:
         xfill True
         yfill True
-        background Solid("#0008")
-        hover_background Solid("#0008")
-        selected_idle_background Solid("#0008")
-        selected_hover_background Solid("#0008")
+        background Solid("#000F")
         foreground None
         action Return()
 

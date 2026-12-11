@@ -45,6 +45,7 @@ style gui_button is button
 style button_text is gui_text:
     properties gui.text_properties("button")
     yalign 0.5
+    xalign 0.5
 
 
 style label_text is gui_text:
@@ -312,6 +313,9 @@ style quick_menu:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 define gui.title_text_size = 120
 define gui.subtitle_text_size = 60
+define gui.separator = Frame("gui/line.png", 8, 0)
+define gui.vseparator = Transform(gui.separator, rotate=90, rotate_pad=False)
+
 screen main_menu():
 
     ## This ensures that any other menu screen is replaced.
@@ -323,19 +327,26 @@ screen main_menu():
         xalign 0.5
         yalign 0.12
 
+        add gui.separator xsize 860 ysize 8 xalign 0.5
+
         text "Nana X Maria":
             style "main_menu_text"
             properties gui.text_properties("title")
             xalign 0.5
 
-    vbox:
+    hbox:
         xalign 0.5
         yalign 0.27
+        spacing 24
+
+        add gui.separator xsize 160 ysize 8 yalign 0.6
 
         text "Intertwined Fate":
             style "main_menu_text"
             properties gui.text_properties("subtitle")
-            xalign 0.5
+            yalign 0.5
+
+        add gui.separator xsize 160 ysize 8 yalign 0.6
 
     vbox:
         style "vbox"
@@ -344,40 +355,36 @@ screen main_menu():
         yalign 0.6
         spacing 5
 
-        textbutton _("Start") action Start()
-        textbutton _("Load") action ShowMenu("load")
+        textbutton _("New Game") action Start()
+        textbutton _("Load Game") action ShowMenu("load")
         textbutton _("Settings") action ShowMenu("settings")
         textbutton _("Gallery") action Notify(_("Coming Soon"))
 
         if not renpy.variant("mobile"):
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
-        
+    # bottom line
+    hbox:
+        xalign 0.5
+        yalign 0.99
+
+        add gui.separator xsize 800 ysize 8 yalign 0.5
+        add DynamicImage("gui/icon_filled_[frame_character].png") xalign 0.5 yalign 0.5
+        add gui.separator xsize 800 ysize 8 yalign 0.5
+
     # version on bottom right
     vbox:
-        xalign 1.0
+        xalign 0.92
         yalign 1.0
         text "[config.version]":
             style "main_menu_text"
             properties gui.text_properties("version")
             xalign 0.5
 
-
-style main_menu_text is gui_text:
-    properties gui.text_properties("main_menu", accent=True)
-
 style menu_button is gui_button
-style menu_button_text is button_text
-
 style menu_button:
     size_group "menu"
     xsize 450
-    ysize 80
-
-
-style menu_button_text:
-    xalign 0.5
-    textalign 0.5
 
 ## Game Menu screen ############################################################
 ##

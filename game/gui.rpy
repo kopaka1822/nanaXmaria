@@ -25,17 +25,17 @@ define config.check_conflicting_properties = True
 ## The colors of text in the interface.
 
 ## An accent color used throughout the interface to label and highlight text.
-define gui.accent_color = '#ffffff'
+define gui.accent_color = '#eeeeee'
 
 ## The color used for a text button when it is neither selected nor hovered.
-define gui.idle_color = '#ffffff'
+define gui.idle_color = '#eeeeee'
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = '#ffffff'
+define gui.hover_color = '#eeeeee'
 
 ## The color used for a text button when it is selected but not focused. A
 ## button is selected if it is the current screen or preference value.
-define gui.selected_color = '#ffffff'
+define gui.selected_color = '#eeeeee'
 
 ## The color used for a text button when it cannot be selected.
 define gui.insensitive_color = '#8888887f'
@@ -46,8 +46,8 @@ define gui.muted_color = '#4b4b4b'
 define gui.hover_muted_color = '#727272'
 
 ## The colors used for dialogue and menu choice text.
-define gui.text_color = '#ffffff'
-define gui.interface_text_color = '#ffffff'
+define gui.text_color = '#eeeeee'
+define gui.interface_text_color = '#eeeeee'
 
 
 ## Fonts and Font Sizes ########################################################

@@ -33,12 +33,12 @@
     new "Einstellungen"
 
     # game/screens.rpy:302
-    old "Start"
-    new "Start"
+    old "New Game"
+    new "Neues Spiel"
 
     # game/screens.rpy:310
-    old "Load"
-    new "Laden"
+    old "Load Game"
+    new "Spiel laden"
 
     # game/screens.rpy:312
     old "Preferences"

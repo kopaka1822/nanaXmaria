@@ -28,7 +28,7 @@ screen test_result_popup(message, success, roll_value, bonus_tooltip=""):
     frame:
         at test_popup_fade
         xalign 0.23
-        yalign 0.72
+        yalign 0.67
         background Frame(Solid("#2f2f2fcc"), 6, 6)
         padding (20, 15)
 

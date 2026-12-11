@@ -132,6 +132,7 @@ screen say(who, what):
 
     window:
         id "window"
+        xalign 0.375
 
         if who is not None:
 
@@ -161,7 +162,7 @@ style namebox_label is say_label
 
 style window:
     xalign 0.5
-    xsize 1400
+    xsize 1200
     yalign 0.95
     ysize 278
 
@@ -269,18 +270,24 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
+        frame:
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Settings") action ShowMenu('settings')
+            grid 3 3:
+                xalign 0.5
+                yalign 0.5
+                spacing 0
+
+                textbutton _("Back") action Rollback()
+                textbutton _("Q.Save") action QuickSave()
+                textbutton _("Q.Load") action QuickLoad()
+                textbutton _("Auto") action Preference("auto-forward", "toggle")
+                textbutton _("Save") action ShowMenu("save")
+                textbutton _("Load") action ShowMenu("load")
+                textbutton _("History") action ShowMenu("history")
+                textbutton _("Settings") action ShowMenu("settings")
+                textbutton _("Menu") action ShowMenu("main_menu")
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -290,13 +297,31 @@ init python:
 
 default quick_menu = True
 
-style quick_menu is hbox
-style quick_button is gui_button
-style quick_button_text is button_text
+style quick_menu is frame
 
 style quick_menu:
-    xalign 0.5
-    yalign 1.0
+    xalign 1.0
+    yalign 0.95
+    xsize 450
+    ysize 278
+    padding (45, 45, 45, 45)
+    background gui.character_frame
+
+style quick_button is gui_button:
+    xsize 140
+    ysize 50
+    background None
+    hover_background Frame("gui/bar_outline.png", 12, 12)
+    insensitive_background None
+    selected_idle_background Frame("gui/bar_outline.png", 12, 12)
+    selected_hover_background Frame("gui/bar_outline.png", 12, 12)
+    selected_insensitive_background None
+    foreground None
+    hover_foreground None
+    insensitive_foreground None
+    selected_idle_foreground None
+    selected_hover_foreground None
+    selected_insensitive_foreground None
 
 ################################################################################
 ## Main and Game Menu Screens

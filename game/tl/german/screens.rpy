@@ -20,17 +20,16 @@
     old "Save"
     new "Speichern"
 
+    old "Load"
+    new "Laden"
+
     # game/screens.rpy:254
     old "Q.Save"
-    new "Schnellspeichern"
+    new "Q.Save"
 
     # game/screens.rpy:255
     old "Q.Load"
-    new "Schnellladen"
-
-    # game/screens.rpy:256
-    old "Prefs"
-    new "Einstellungen"
+    new "Q.Load"
 
     # game/screens.rpy:302
     old "New Game"
@@ -45,7 +44,7 @@
     new "Einstellungen"
 
     old "Settings"
-    new "Einstellungen"
+    new "Optionen"
 
     old "General"
     new "Allgemein"

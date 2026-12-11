@@ -82,7 +82,7 @@ define gui.notify_text_size = 24
 define gui.name_xalign = 0.0 # left aligned name
 # dialogue box
 define gui.dialogue_xpos = 120
-define gui.dialogue_width = 1180
+define gui.dialogue_width = 1100
 define gui.dialogue_ypos = 75
 define gui.dialogue_text_xalign = 0.0
 

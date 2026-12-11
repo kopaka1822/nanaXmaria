@@ -305,20 +305,39 @@ style quick_menu:
 ## Used to display the main menu when Ren'Py starts.
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
-
+define gui.title_text_size = 120
+define gui.subtitle_text_size = 60
 screen main_menu():
 
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add Solid("#000000")
+    add Solid("#000000") # black bg
+
+    vbox:
+        xalign 0.5
+        yalign 0.12
+
+        text "Nana X Maria":
+            style "main_menu_text"
+            properties gui.text_properties("title")
+            xalign 0.5
+
+    vbox:
+        xalign 0.5
+        yalign 0.27
+
+        text "Intertwined Fate":
+            style "main_menu_text"
+            properties gui.text_properties("subtitle")
+            xalign 0.5
 
     vbox:
         style "vbox"
         style_prefix "menu"
         xalign 0.5
-        yalign 0.5
-        spacing 20
+        yalign 0.6
+        spacing 5
 
         textbutton _("Start") action Start()
         textbutton _("Load") action ShowMenu("load")
@@ -328,21 +347,15 @@ screen main_menu():
         if not renpy.variant("mobile"):
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
-    if gui.show_name:
-
-        vbox:
+        
+    # version on bottom right
+    vbox:
+        xalign 1.0
+        yalign 1.0
+        text "[config.version]":
+            style "main_menu_text"
+            properties gui.text_properties("version")
             xalign 0.5
-            yalign 0.18
-
-            text "[config.name!t]":
-                style "main_menu_text"
-                properties gui.text_properties("title")
-                xalign 0.5
-
-            text "[config.version]":
-                style "main_menu_text"
-                properties gui.text_properties("version")
-                xalign 0.5
 
 
 style main_menu_text is gui_text:

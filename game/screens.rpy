@@ -27,11 +27,7 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
-    background Frame("gui/button_fg.png", 65, 0)
-    hover_background None
-    insensitive_background None
-    selected_idle_background None
-    selected_hover_background None
+    background Frame("gui/button_bg.png", 65, 0)
     selected_insensitive_background None
     foreground None
     hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
@@ -316,6 +312,33 @@ define gui.subtitle_text_size = 60
 define gui.separator = Frame("gui/line.png", 8, 0)
 define gui.vseparator = Transform(gui.separator, rotate=90, rotate_pad=False)
 
+transform start_noise_transform:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 4.0
+    xtile 3
+    xoffset -1920
+    linear 300.0 xoffset 0
+    repeat
+
+transform menu_moon_transform:
+    anchor (0.5, 0.5)
+    pos (0.2, 0.4)
+    zoom 0.5
+
+transform menu_nana_transform:
+    anchor (0.5, 0.5)
+    pos (0.7, 0.7)
+    zoom 0.5
+
+transform chapel_window_left_pos:
+    anchor (0.5, 0.5)
+    pos (0.17, 0.53)
+
+transform chapel_window_right_pos:
+    anchor (0.5, 0.5)
+    pos (0.83, 0.53)
+
 screen main_menu():
 
     ## This ensures that any other menu screen is replaced.
@@ -323,17 +346,30 @@ screen main_menu():
 
     add Solid("#000000") # black bg
 
+    if frame_character == "nana":
+        add "images/stars.png"
+        add "images/star_noise.png" at start_noise_transform
+        add "images/moon.png" at menu_moon_transform
+        add "nana_fly nana_fly_idle" at menu_nana_transform
+    
+    # if frame_character == "maria":
+    #     add "chapel_window idle" at chapel_window_left_pos
+    #     add "chapel_window idle" at chapel_window_right_pos
+
+    # title
     vbox:
         xalign 0.5
         yalign 0.12
 
+        # line at top
         add gui.separator xsize 860 ysize 8 xalign 0.5
-
+        # title
         text "Nana X Maria":
             style "main_menu_text"
             properties gui.text_properties("title")
             xalign 0.5
 
+    # subtitle
     hbox:
         xalign 0.5
         yalign 0.27
@@ -348,12 +384,12 @@ screen main_menu():
 
         add gui.separator xsize 160 ysize 8 yalign 0.6
 
+    # menu buttons
     vbox:
-        style "vbox"
         style_prefix "menu"
         xalign 0.5
-        yalign 0.6
-        spacing 5
+        yalign 0.65
+        spacing 20
 
         textbutton _("New Game") action Start()
         textbutton _("Load Game") action ShowMenu("load")

@@ -27,13 +27,18 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
-    background gui.button_idle_image
-    hover_background Frame("gui/button_hover_background.png", 65, 0)
-    insensitive_background gui.button_idle_image
-    selected_idle_background gui.button_selected_image
-    selected_hover_background gui.button_selected_image
-    selected_insensitive_background gui.button_selected_image
-    foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    background Frame("gui/button_fg.png", 65, 0)
+    hover_background None
+    insensitive_background None
+    selected_idle_background None
+    selected_hover_background None
+    selected_insensitive_background None
+    foreground None
+    hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    insensitive_foreground None
+    selected_idle_foreground None
+    selected_hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    selected_insensitive_foreground None
 
 style gui_button is button
 

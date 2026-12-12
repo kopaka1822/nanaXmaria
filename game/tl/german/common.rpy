@@ -562,7 +562,7 @@
 
     # renpy/common/00preferences.rpy:344
     old "text speed"
-    new "Textgeschwindigkeit"
+    new "Text-Geschwindigkeit"
 
     # renpy/common/00preferences.rpy:352
     old "joystick"
@@ -598,7 +598,7 @@
 
     # renpy/common/00preferences.rpy:382
     old "auto-forward time"
-    new "Zeit für automatisches Weiterblättern"
+    new "Auto-Geschwindikeit"
 
     # renpy/common/00preferences.rpy:396
     old "auto-forward"

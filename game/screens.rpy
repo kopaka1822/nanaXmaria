@@ -542,6 +542,26 @@ style game_menu_vscrollbar:
 ##
 ## General options, controls, and about information are grouped into tabs.
 
+screen settings_option_row(option_name):
+
+    hbox:
+        xalign 0.0
+
+        # wrap the text in a dummy frame with zero padding to force a constant width blocker
+        frame:
+            xsize 300
+            yalign 0.5
+            background None
+            padding (0, 0, 0, 0)
+
+            text option_name:
+                yalign 0.5
+                xalign 0.0
+                textalign 0.0
+
+        transclude
+
+
 screen settings_separator():
 
     hbox:
@@ -551,6 +571,7 @@ screen settings_separator():
         add DynamicImage("gui/icon_filled_[frame_character].png") yalign 0.5 xalign 0.0
         add gui.separator xsize 1300 ysize 8 yalign 0.5
 
+define gui.settings_slider_width = 600
 
 screen settings(initial_tab="general"):
 
@@ -630,94 +651,11 @@ screen settings(initial_tab="general"):
                         spacing 30
 
                         if tab == "general":
-
-                            vbox:
-                                style_prefix "radio"
-                                label _("Language")
-                                textbutton "English" action Language(None)
-                                textbutton "Deutsch" action Language("german")
-
-                            if renpy.variant("pc") or renpy.variant("web"):
-
-                                vbox:
-                                    style_prefix "radio"
-                                    label _("Display")
-                                    textbutton _("Window") action Preference("display", "window")
-                                    textbutton _("Fullscreen") action Preference("display", "fullscreen")
-
-                            vbox:
-                                style_prefix "check"
-                                label _("Skip")
-                                textbutton _("Unseen Text") action Preference("skip", "toggle")
-                                textbutton _("After Choices") action Preference("after choices", "toggle")
-                                textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
-
-                            vbox:
-                                style_prefix "slider"
-                                label _("Text Speed")
-                                bar value Preference("text speed")
-                                label _("Auto-Forward Time")
-                                bar value Preference("auto-forward time")
-
-                                if config.has_music:
-                                    label _("Music Volume")
-                                    hbox:
-                                        bar value Preference("music volume")
-
-                                if config.has_sound:
-                                    label _("Sound Volume")
-                                    hbox:
-                                        bar value Preference("sound volume")
-
-                                        if config.sample_sound:
-                                            textbutton _("Test") action Play("sound", config.sample_sound)
-
-                                if config.has_voice:
-                                    label _("Voice Volume")
-                                    hbox:
-                                        bar value Preference("voice volume")
-
-                                        if config.sample_voice:
-                                            textbutton _("Test") action Play("voice", config.sample_voice)
-
-                                if config.has_music or config.has_sound or config.has_voice:
-                                    null height gui.pref_spacing
-                                    textbutton _("Mute All"):
-                                        action Preference("all mute", "toggle")
-                                        style "check_button"
-
+                            use screen_tab_general
                         elif tab == "controls":
-
-                            vbox:
-                                style_prefix "help"
-                                spacing 23
-
-                                text _("Keyboard") style "settings_section_heading"
-                                use keyboard_help
-
-                                text _("Mouse") style "settings_section_heading"
-                                use mouse_help
-
-                                text _("Gamepad") style "settings_section_heading"
-                                use gamepad_help
-
+                            use screen_tab_controls
                         elif tab == "about":
-
-                            vbox:
-                                style_prefix "about"
-                                xalign 0.5
-
-                                label "[config.name!t]":
-                                    style "gui_label"
-                                    text_size gui.label_text_size
-                                    text_xalign 0.5
-                                    text_textalign 0.5
-                                text _("Version [config.version!t]\n")
-
-                                if gui.about:
-                                    text "[gui.about!t]\n"
-
-                                text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+                            use screen_tab_about
 
             null height -60 # move up
             use settings_separator
@@ -734,6 +672,95 @@ screen settings(initial_tab="general"):
         key "game_menu" action Return()
 
 
+screen screen_tab_general():
+
+    vbox:
+        spacing 18
+
+        use settings_option_row(_("Language")):        
+            textbutton "English" action Language(None)
+            textbutton "Deutsch" action Language("german")
+
+        use settings_option_row(_("Music Volume")):
+            bar value Preference("music volume") xsize gui.settings_slider_width
+
+    
+        use settings_option_row(_("Sound Volume")):
+            hbox:
+                style_prefix "slider"
+                spacing 12
+                bar value Preference("sound volume") xsize gui.settings_slider_width
+                if config.sample_sound:
+                    textbutton _("Test") action Play("sound", config.sample_sound) xsize 90
+
+    
+        use settings_option_row(_("Voice Volume")):
+            hbox:
+                style_prefix "slider"
+                spacing 12
+                bar value Preference("voice volume") xsize gui.settings_slider_width
+                if config.sample_voice:
+                    textbutton _("Test") action Play("voice", config.sample_voice) xsize 90
+
+        if renpy.variant("pc") or renpy.variant("web"):
+
+            use settings_option_row(_("Display")):
+                hbox:
+                    spacing 12
+                    textbutton _("Window") action Preference("display", "window")
+                    textbutton _("Fullscreen") action Preference("display", "fullscreen")
+
+        use settings_option_row(_("Text Speed")):
+            bar value Preference("text speed") xsize gui.settings_slider_width
+
+        use settings_option_row(_("Auto-Forward Time")):
+            bar value Preference("auto-forward time") xsize gui.settings_slider_width
+
+        use settings_option_row(_("Skip")):
+            textbutton _("Unseen Text") action Preference("skip", "toggle")
+        use settings_option_row(_("")): # continue of skip
+            textbutton _("After Choices") action Preference("after choices", "toggle")      
+        use settings_option_row(_("")): # continue of skip
+            textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+
+        
+
+
+
+screen screen_tab_controls():
+
+    vbox:
+        spacing 18
+
+        text _("Keyboard") style "settings_section_heading"
+        use keyboard_help
+
+        text _("Mouse") style "settings_section_heading"
+        use mouse_help
+
+        text _("Gamepad") style "settings_section_heading"
+        use gamepad_help
+
+
+screen screen_tab_about():
+
+    vbox:
+        spacing 18
+
+        use settings_option_row(_("Game")):
+            text "[config.name!t]"
+
+        use settings_option_row(_("Version")):
+            text "[config.version!t]"
+
+        if gui.about:
+            use settings_option_row(_("About")):
+                text "[gui.about!t]"
+
+        use settings_option_row(_("License")):
+            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+
+
 style settings_tab_button is menu_button:
     xsize 300
     ysize 70
@@ -742,8 +769,8 @@ style settings_tab_button_text is menu_button_text
 
 style settings_section_heading is gui_label_text:
     size gui.label_text_size
-    xalign 0.5
-    textalign 0.5
+    xalign 0.0
+    textalign 0.0
 
 ## Load and Save screens #######################################################
 ##
@@ -900,18 +927,6 @@ style pref_label_text:
 style pref_vbox:
     xsize 338
 
-style radio_vbox:
-    spacing gui.pref_button_spacing
-
-style radio_button:
-    foreground "gui/button/radio_[prefix_]foreground.png"
-
-style check_vbox:
-    spacing gui.pref_button_spacing
-
-style check_button:
-    foreground "gui/button/check_[prefix_]foreground.png"
-
 style slider_slider:
     xsize 525
 
@@ -1016,126 +1031,84 @@ style history_label_text:
 
 screen keyboard_help():
 
-    hbox:
-        label _("Enter")
+    use settings_option_row(_("Enter")):
         text _("Advances dialogue and activates the interface.")
 
-    hbox:
-        label _("Space")
+    use settings_option_row(_("Space")):
         text _("Advances dialogue without selecting choices.")
 
-    hbox:
-        label _("Arrow Keys")
+    use settings_option_row(_("Arrow Keys")):
         text _("Navigate the interface.")
 
-    hbox:
-        label _("Escape")
+    use settings_option_row(_("Escape")):
         text _("Opens dialogue history.")
 
-    hbox:
-        label _("Ctrl")
+    use settings_option_row(_("Ctrl")):
         text _("Skips dialogue while held down.")
 
-    hbox:
-        label _("Tab")
+    use settings_option_row(_("Tab")):
         text _("Toggles dialogue skipping.")
 
-    hbox:
-        label _("Page Up")
+    use settings_option_row(_("Page Up")):
         text _("Rolls back to earlier dialogue.")
 
-    hbox:
-        label _("Page Down")
+    use settings_option_row(_("Page Down")):
         text _("Rolls forward to later dialogue.")
 
-    hbox:
-        label "H"
+    use settings_option_row("H"):
         text _("Hides the user interface.")
 
-    hbox:
-        label "S"
+    use settings_option_row("S"):
         text _("Takes a screenshot.")
 
-    hbox:
-        label "V"
+    use settings_option_row("V"):
         text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
 
-    hbox:
-        label "Shift+A"
+    use settings_option_row("Shift+A"):
         text _("Opens the accessibility menu.")
 
 
 screen mouse_help():
 
-    hbox:
-        label _("Left Click")
+    use settings_option_row(_("Left Click")):
         text _("Advances dialogue and activates the interface.")
 
-    hbox:
-        label _("Middle Click")
+    use settings_option_row(_("Middle Click")):
         text _("Hides the user interface.")
 
-    hbox:
-        label _("Right Click")
+    use settings_option_row(_("Right Click")):
         text _("Opens dialogue history.")
 
-    hbox:
-        label _("Mouse Wheel Up")
+    use settings_option_row(_("Mouse Wheel Up")):
         text _("Rolls back to earlier dialogue.")
 
-    hbox:
-        label _("Mouse Wheel Down")
+    use settings_option_row(_("Mouse Wheel Down")):
         text _("Rolls forward to later dialogue.")
 
 
 screen gamepad_help():
 
-    hbox:
-        label _("Right Trigger\nA/Bottom Button")
+    use settings_option_row(_("Right Trigger\nA/Bottom Button")):
         text _("Advances dialogue and activates the interface.")
 
-    hbox:
-        label _("Left Trigger\nLeft Shoulder")
+    use settings_option_row(_("Left Trigger\nLeft Shoulder")):
         text _("Rolls back to earlier dialogue.")
 
-    hbox:
-        label _("Right Shoulder")
+    use settings_option_row(_("Right Shoulder")):
         text _("Rolls forward to later dialogue.")
 
-    hbox:
-        label _("D-Pad, Sticks")
+    use settings_option_row(_("D-Pad, Sticks")):
         text _("Navigate the interface.")
 
-    hbox:
-        label _("Start, Guide, B/Right Button")
+    use settings_option_row(_("Start, Guide, B/Right Button")):
         text _("Opens dialogue history.")
 
-    hbox:
-        label _("Y/Top Button")
+    use settings_option_row(_("Y/Top Button")):
         text _("Hides the user interface.")
 
     if GamepadExists():
-        textbutton _("Calibrate") action GamepadCalibrate()
-
-
-style help_button is gui_button
-style help_button_text is gui_button_text
-style help_label is gui_label
-style help_label_text is gui_label_text
-style help_text is gui_text
-
-style help_button:
-    xmargin 12
-
-style help_label:
-    xsize 375
-    right_padding 30
-
-style help_label_text:
-    size gui.text_size
-    xalign 1.0
-    textalign 1.0
-
+        use settings_option_row(_("Calibration")):
+            textbutton _("Calibrate") action GamepadCalibrate()
 
 
 ################################################################################

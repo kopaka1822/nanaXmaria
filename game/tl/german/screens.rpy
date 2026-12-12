@@ -165,11 +165,11 @@
 
     # game/screens.rpy:770
     old "Text Speed"
-    new "Textgeschwindigkeit"
+    new "Text-Geschwindigkeit"
 
     # game/screens.rpy:774
     old "Auto-Forward Time"
-    new "Zeit für automatisches Weiterblättern"
+    new "Auto-Geschwindikeit"
 
     # game/screens.rpy:781
     old "Music Volume"

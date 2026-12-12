@@ -28,7 +28,7 @@ style gui_text:
 style button:
     properties gui.button_properties("button")
     background Frame("gui/button_bg.png", 65, 0)
-    selected_insensitive_background None
+    selected_background Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
     foreground None
     hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
     insensitive_foreground None
@@ -336,7 +336,7 @@ style quick_button is gui_button:
 define gui.title_text_size = 120
 define gui.subtitle_text_size = 60
 define gui.separator = Frame("gui/line.png", 8, 0)
-define gui.vseparator = Transform(gui.separator, rotate=90, rotate_pad=False)
+define gui.vseparator = Frame(Transform("gui/line.png", rotate=90, rotate_pad=False), 0, 8)
 
 transform start_noise_transform:
     anchor (0.5, 0.5)
@@ -542,16 +542,46 @@ style game_menu_vscrollbar:
 ##
 ## General options, controls, and about information are grouped into tabs.
 
+screen settings_separator():
+
+    hbox:
+        xalign 0.5
+        spacing 14
+        null width -50
+        add DynamicImage("gui/icon_filled_[frame_character].png") yalign 0.5 xalign 0.0
+        add gui.separator xsize 1300 ysize 8 yalign 0.5
+
+
 screen settings(initial_tab="general"):
 
     tag menu
 
     default tab = initial_tab
 
-    use game_menu(_("Settings")):
+    frame:
+        style "gui_frame"
+        xsize config.screen_width - 500
+        ysize config.screen_height - 40
+        xalign 0.5
+        yalign 0.5
 
         vbox:
-            spacing 25
+            xfill True
+            yfill True
+            spacing 14
+
+            null height -60 # move to the top
+
+            label _("Settings"):
+                style "gui_label"
+                xalign 0.5
+                text_size 70
+                text_xalign 0.5
+                text_yalign 0.5
+
+            null height -40 # move to the top
+        
+            add gui.separator xsize 1100 ysize 8 yalign 0.5 xalign 0.5
 
             hbox:
                 xalign 0.5
@@ -572,109 +602,136 @@ screen settings(initial_tab="general"):
                     selected tab == "about"
                     style "settings_tab_button"
 
-            viewport:
-                xsize config.screen_width - 240
-                ysize config.screen_height - 410
+            null height -60 # move to the top
+            use settings_separator
+
+            null height -60 # move up
+            hbox:
                 xalign 0.5
-                scrollbars "vertical"
-                mousewheel True
-                draggable True
-                pagekeys True
+                spacing 25
 
-                vbox:
-                    xsize config.screen_width - 360
+                null width -37 # move to the left
+                add gui.vseparator xsize 8 ysize 560 yalign 0.5
+
+                null width 50 # padding
+
+                viewport:
+                    xfill True
+                    ysize config.screen_height - 450
                     xalign 0.5
-                    spacing 30
+                    scrollbars "vertical"
+                    mousewheel True
+                    draggable True
+                    pagekeys True
 
-                    if tab == "general":
+                    vbox:
+                        xsize config.screen_width - 780
+                        xalign 0.5
+                        spacing 30
 
-                        vbox:
-                            style_prefix "radio"
-                            label _("Language")
-                            textbutton "English" action Language(None)
-                            textbutton "Deutsch" action Language("german")
-
-                        if renpy.variant("pc") or renpy.variant("web"):
+                        if tab == "general":
 
                             vbox:
                                 style_prefix "radio"
-                                label _("Display")
-                                textbutton _("Window") action Preference("display", "window")
-                                textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                                label _("Language")
+                                textbutton "English" action Language(None)
+                                textbutton "Deutsch" action Language("german")
 
-                        vbox:
-                            style_prefix "check"
-                            label _("Skip")
-                            textbutton _("Unseen Text") action Preference("skip", "toggle")
-                            textbutton _("After Choices") action Preference("after choices", "toggle")
-                            textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+                            if renpy.variant("pc") or renpy.variant("web"):
 
-                        vbox:
-                            style_prefix "slider"
-                            label _("Text Speed")
-                            bar value Preference("text speed")
-                            label _("Auto-Forward Time")
-                            bar value Preference("auto-forward time")
+                                vbox:
+                                    style_prefix "radio"
+                                    label _("Display")
+                                    textbutton _("Window") action Preference("display", "window")
+                                    textbutton _("Fullscreen") action Preference("display", "fullscreen")
 
-                            if config.has_music:
-                                label _("Music Volume")
-                                hbox:
-                                    bar value Preference("music volume")
+                            vbox:
+                                style_prefix "check"
+                                label _("Skip")
+                                textbutton _("Unseen Text") action Preference("skip", "toggle")
+                                textbutton _("After Choices") action Preference("after choices", "toggle")
+                                textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
 
-                            if config.has_sound:
-                                label _("Sound Volume")
-                                hbox:
-                                    bar value Preference("sound volume")
+                            vbox:
+                                style_prefix "slider"
+                                label _("Text Speed")
+                                bar value Preference("text speed")
+                                label _("Auto-Forward Time")
+                                bar value Preference("auto-forward time")
 
-                                    if config.sample_sound:
-                                        textbutton _("Test") action Play("sound", config.sample_sound)
+                                if config.has_music:
+                                    label _("Music Volume")
+                                    hbox:
+                                        bar value Preference("music volume")
 
-                            if config.has_voice:
-                                label _("Voice Volume")
-                                hbox:
-                                    bar value Preference("voice volume")
+                                if config.has_sound:
+                                    label _("Sound Volume")
+                                    hbox:
+                                        bar value Preference("sound volume")
 
-                                    if config.sample_voice:
-                                        textbutton _("Test") action Play("voice", config.sample_voice)
+                                        if config.sample_sound:
+                                            textbutton _("Test") action Play("sound", config.sample_sound)
 
-                            if config.has_music or config.has_sound or config.has_voice:
-                                null height gui.pref_spacing
-                                textbutton _("Mute All"):
-                                    action Preference("all mute", "toggle")
-                                    style "check_button"
+                                if config.has_voice:
+                                    label _("Voice Volume")
+                                    hbox:
+                                        bar value Preference("voice volume")
 
-                    elif tab == "controls":
+                                        if config.sample_voice:
+                                            textbutton _("Test") action Play("voice", config.sample_voice)
 
-                        vbox:
-                            style_prefix "help"
-                            spacing 23
+                                if config.has_music or config.has_sound or config.has_voice:
+                                    null height gui.pref_spacing
+                                    textbutton _("Mute All"):
+                                        action Preference("all mute", "toggle")
+                                        style "check_button"
 
-                            text _("Keyboard") style "settings_section_heading"
-                            use keyboard_help
+                        elif tab == "controls":
 
-                            text _("Mouse") style "settings_section_heading"
-                            use mouse_help
+                            vbox:
+                                style_prefix "help"
+                                spacing 23
 
-                            text _("Gamepad") style "settings_section_heading"
-                            use gamepad_help
+                                text _("Keyboard") style "settings_section_heading"
+                                use keyboard_help
 
-                    elif tab == "about":
+                                text _("Mouse") style "settings_section_heading"
+                                use mouse_help
 
-                        vbox:
-                            style_prefix "about"
-                            xalign 0.5
+                                text _("Gamepad") style "settings_section_heading"
+                                use gamepad_help
 
-                            label "[config.name!t]":
-                                style "gui_label"
-                                text_size gui.label_text_size
-                                text_xalign 0.5
-                                text_textalign 0.5
-                            text _("Version [config.version!t]\n")
+                        elif tab == "about":
 
-                            if gui.about:
-                                text "[gui.about!t]\n"
+                            vbox:
+                                style_prefix "about"
+                                xalign 0.5
 
-                            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+                                label "[config.name!t]":
+                                    style "gui_label"
+                                    text_size gui.label_text_size
+                                    text_xalign 0.5
+                                    text_textalign 0.5
+                                text _("Version [config.version!t]\n")
+
+                                if gui.about:
+                                    text "[gui.about!t]\n"
+
+                                text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+
+            null height -60 # move up
+            use settings_separator
+
+            null height -60 # move up
+            textbutton _("Return"):
+                style "menu_button"
+                action Return()
+                xalign 0.5
+
+    if main_menu:
+        key "game_menu" action ShowMenu("main_menu")
+    else:
+        key "game_menu" action Return()
 
 
 style settings_tab_button is menu_button:

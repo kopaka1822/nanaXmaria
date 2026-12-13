@@ -80,15 +80,18 @@ define gui.notify_text_size = 24
 
 ## Dialogue ####################################################################
 
-# Namebox
-define gui.name_xalign = 0.0 # left aligned name
-# dialogue box
-define gui.dialogue_xpos = 70
-define gui.dialogue_width = 1100
-define gui.dialogue_ypos = 75
-define gui.dialogue_text_xalign = 0.0
+# outer box
+define gui.dialoguebox_xpos = 280
+define gui.dialoguebox_width = 1280
 define gui.bottom_ui_ypos = 790
 define gui.bottom_ui_ysize = 290
+# Namebox
+define gui.name_xalign = 0.0 # left aligned name
+# dialogue text box
+define gui.dialogue_xpos = 70
+define gui.dialogue_width = 1180
+define gui.dialogue_ypos = 75
+define gui.dialogue_text_xalign = 0.0
 
 ## Buttons #####################################################################
 ##

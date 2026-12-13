@@ -132,7 +132,7 @@ screen say(who, what):
 
     window:
         id "window"
-        xalign 0.375
+        xpos gui.dialoguebox_xpos
 
         if who is not None:
 
@@ -161,8 +161,8 @@ style namebox_label is say_label
 
 
 style window:
-    xalign 0.5
-    xsize 1200
+    xalign 0.0
+    xsize gui.dialoguebox_width
     ypos gui.bottom_ui_ypos
     ysize gui.bottom_ui_ysize
 
@@ -274,19 +274,20 @@ screen quick_menu():
             style_prefix "quick"
             style "quick_menu"
 
-            grid 3 3:
+            grid 2 5:
                 xalign 0.5
                 yalign 0.5
                 xspacing 0
-                yspacing 20
+                yspacing 0
 
                 textbutton _("Back") action Rollback()
+                textbutton _("Auto") action Preference("auto-forward", "toggle")
                 textbutton _("Q.Save") action QuickSave()
                 textbutton _("Q.Load") action QuickLoad()
-                textbutton _("Auto") action Preference("auto-forward", "toggle")
                 textbutton _("Save") action ShowMenu("save")
                 textbutton _("Load") action ShowMenu("load")
                 textbutton _("History") action ShowMenu("history")
+                textbutton _("Skip") action Skip()
                 textbutton _("Settings") action ShowMenu("settings")
                 textbutton _("Menu") action MainMenu(confirm=True)
 
@@ -303,7 +304,7 @@ style quick_menu is frame
 style quick_menu:
     xalign 1.0
     ypos gui.bottom_ui_ypos
-    xsize 450
+    xsize 350
     ysize gui.bottom_ui_ysize
     padding (45, 45, 45, 45)
     background gui.character_frame

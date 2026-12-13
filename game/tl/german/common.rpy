@@ -574,7 +574,7 @@
 
     # renpy/common/00preferences.rpy:359
     old "skip"
-    new "Überspringen"
+    new "Skip"
 
     # renpy/common/00preferences.rpy:362
     old "skip unseen [text]"

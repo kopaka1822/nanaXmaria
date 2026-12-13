@@ -12,7 +12,7 @@
 
     # game/screens.rpy:251
     old "Skip"
-    new "Überspringen"
+    new "Skip"
 
     # game/screens.rpy:252
     old "Auto"

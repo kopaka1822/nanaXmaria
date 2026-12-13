@@ -119,6 +119,15 @@ screen time_loop_popup():
             size 96
             color "#fff"
 
+# will be called each time a savegame is called
+label after_load:
+    if player_is_maria():
+        $ persistent.frame_character = "maria"
+    if player_is_nana():
+        $ persistent.frame_character = "nana"
+
+    return
+
 label next_loop:
     # increase loop count and switch player character
     $ time_loop_count += 1

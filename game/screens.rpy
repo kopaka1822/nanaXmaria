@@ -971,35 +971,84 @@ screen history():
 
     add Solid("#000000DD") # darken background
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=0):
+    frame:
+        style "gui_frame"
+        xsize config.screen_width - 500
+        ysize config.screen_height - 40
+        xalign 0.5
+        yalign 0.5
 
-        style_prefix "history"
+        vbox:
+            xfill True
+            yfill True
+            spacing 14
 
-        for h in _history_list:
+            null height -60 # move to the top
 
-            window:
+            label _("History"):
+                style "gui_label"
+                xalign 0.5
+                text_size 70
+                text_xalign 0.5
+                text_yalign 0.5
 
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
+            add gui.separator xsize 1100 ysize 8 yalign 0.5 xalign 0.5
 
-                if h.who:
+            viewport:
+                xfill True
+                ysize config.screen_height - 300
+                yinitial 1.0
+                scrollbars "vertical"
+                mousewheel True
+                draggable True
+                pagekeys True
+                side_yfill True
 
-                    label h.who:
-                        style "history_name"
-                        substitute False
+                vbox:
+                    style_prefix "history"
 
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
+                    for h in _history_list:
 
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
-                    substitute False
+                        window:
 
-        if not _history_list:
-            label _("The dialogue history is empty.")
+                            ## This lays things out properly if history_height is None.
+                            has fixed:
+                                yfit True
+
+                            if h.who:
+
+                                label h.who + ":":
+                                    style "history_name"
+                                    substitute False
+
+                                    ## Take the color of the who text from the Character, if
+                                    ## set.
+                                    if "color" in h.who_args:
+                                        text_color h.who_args["color"]
+
+                            $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                            if h.who:
+                                text what:
+                                    substitute False
+                            else:
+                                text what:
+                                    style "history_text_no_sayer"
+                                    substitute False
+
+                    if not _history_list:
+                        label _("The dialogue history is empty.")
+
+            add gui.separator xsize 1100 ysize 8 yalign 0.5 xalign 0.5
+
+            textbutton _("Return"):
+                style "menu_button"
+                action Return()
+                xalign 0.5
+
+    if main_menu:
+        key "game_menu" action ShowMenu("main_menu")
+    else:
+        key "game_menu" action Return()
 
 
 ## This determines what tags are allowed to be displayed on the history screen.
@@ -1034,10 +1083,16 @@ style history_text:
     xpos 255
     ypos 3
     xanchor 0.0
-    xsize 1110
-    min_width 1110
+    xsize 1000
+    min_width 1000
     textalign 0.0
     layout ("subtitle" if 0.0 else "tex")
+
+style history_text_no_sayer is history_text:
+    xpos 150
+    xsize 1100
+    min_width 1100
+    color gui.history_unspeaking_text_color
 
 style history_label:
     xfill True

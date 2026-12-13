@@ -2,7 +2,7 @@
 default show_character_sheet_overlay = False
 
 screen character_sheet_overlay():
-    zorder 150
+    zorder 90
     if show_character_sheet_overlay:
         frame:
             style "gui_frame"

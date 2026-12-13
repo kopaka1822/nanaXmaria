@@ -39,6 +39,9 @@ define config.check_conflicting_properties = True
 ## An accent color used throughout the interface to label and highlight text.
 define gui.accent_color = '#eeeeee'
 
+## The color used for dialogue history entries without a speaker.
+define gui.history_unspeaking_text_color = '#cccccc'
+
 ## The color used for a text button when it is neither selected nor hovered.
 define gui.idle_color = '#eeeeee'
 

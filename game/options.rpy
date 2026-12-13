@@ -102,6 +102,9 @@ define config.window_hide_transition = Dissolve(.2)
 
 ## Preference defaults #########################################################
 
+default preferences.music_volume = 0.5
+default preferences.sfx_volume = 0.9
+
 ## Controls the default text speed. The default, 0, is infinite, while any other
 ## number is the number of characters per second to type out.
 

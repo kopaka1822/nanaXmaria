@@ -813,107 +813,124 @@ screen load():
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
+    on "show" action FilePage(1)
 
-    use game_menu(title):
+    frame:
+        style "gui_frame"
+        xsize int((config.screen_width - 100) * 0.8)
+        ysize config.screen_height - 40
+        xalign 0.5
+        yalign 0.5
 
-        fixed:
+        vbox:
+            xfill True
+            yfill True
+            spacing 14
 
-            ## This ensures the input will get the enter event before any of the
-            ## buttons do.
-            order_reverse True
+            null height -60 # move to the top
 
-            ## The page name, which can be edited by clicking on a button.
-            button:
+            label title:
                 style "gui_label"
-
-                key_events True
-                xpadding 75
-                ypadding 5
                 xalign 0.5
-                action page_name_value.Toggle()
+                text_size 70
+                text_xalign 0.5
+                text_yalign 0.5
 
-                input:
-                    style "gui_label_text"
-                    value page_name_value
-                    textalign 0.5
-                    layout "subtitle"
-                    hover_color gui.hover_color
+            null height -40 # move to the top
+            add gui.separator xsize 1100 ysize 8 yalign 0.5 xalign 0.5
 
-            ## The grid of file slots.
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
-
+            # Buttons to access other pages.
+            hbox:
                 xalign 0.5
-                yalign 0.5
+                spacing 25
 
-                spacing 15
+                textbutton _("Auto"):
+                    action FilePage("auto")
+                    selected FileCurrentPage() == "auto"
+                    style "settings_tab_button"
 
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                textbutton _("Quick"):
+                    action FilePage("quick")
+                    selected FileCurrentPage() == "quick"
+                    style "settings_tab_button"
 
-                    $ slot = i + 1
-
-                    button:
-                        action FileAction(slot)
-
-                        has vbox
-
-                        add FileScreenshot(slot) xalign 0.5
-
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
-                            style "slot_button_text"
-
-                        text FileSaveName(slot):
-                            style "slot_button_text"
-
-                        key "save_delete" action FileDelete(slot)
-
-            ## Buttons to access other pages.
-            vbox:
-                style_prefix "page"
-
-                xalign 0.5
-                yalign 1.0
-
-                hbox:
-                    xalign 0.5
-
-                    spacing 0
-
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
-
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
-
-                    ## range(1, 10) gives the numbers from 1 to 9.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
+                textbutton _("Default"):
+                    action FilePage(1)
+                    selected FileCurrentPage() != "auto" and FileCurrentPage() != "quick"
+                    style "settings_tab_button"
 
                 if config.has_sync:
                     if CurrentScreenName() == "save":
                         textbutton _("Upload Sync"):
                             action UploadSync()
-                            xalign 0.5
+                            style "settings_tab_button"
                     else:
                         textbutton _("Download Sync"):
                             action DownloadSync()
-                            xalign 0.5
+                            style "settings_tab_button"
+            null height -40 # move to the top
+            add gui.separator xsize 1300 ysize 8 yalign 0.5
+            #null height -60 # move up
+            viewport:
+                xfill True
+                ysize config.screen_height - 500
+                xalign 0.5
+                scrollbars "vertical"
+                mousewheel True
+                draggable True
+                pagekeys True
+                side_yfill True
+
+                grid gui.file_slot_cols gui.file_slot_rows:
+                    style_prefix "slot"
+                    xalign 0.5
+                    spacing 15
+
+                    for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                        $ slot = i + 1
+
+                        button:
+                            action FileAction(slot)
+
+                            has vbox
+
+                            add FileScreenshot(slot) xalign 0.5
+
+                            text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+                                style "slot_button_text"
+
+                            text FileSaveName(slot):
+                                style "slot_button_text"
+
+                            key "save_delete" action FileDelete(slot)
+
+            
+
+            add gui.separator xsize 1100 ysize 8 yalign 0.5 xalign 0.5
+
+            textbutton _("Return"):
+                style "menu_button"
+                action Return()
+                xalign 0.5
+
+    if main_menu:
+        key "game_menu" action ShowMenu("main_menu")
+    else:
+        key "game_menu" action Return()
 
 
-style page_button is gui_button
-style page_button_text is gui_button_text
-
-style slot_button is gui_button
+style slot_button is quick_button
 style slot_button_text is gui_button_text
+style slot_button_text:
+    size 24
+    xalign 0.5
+    textalign 0.5
+
 style slot_button:
-    properties gui.button_properties("slot_button")
+    xsize 414
+    ysize 260
+    padding (15, 8, 15, 8)
+    background Frame("gui/bar_outline.png", 12, 12)
 
 style radio_label is pref_label
 style radio_label_text is pref_label_text

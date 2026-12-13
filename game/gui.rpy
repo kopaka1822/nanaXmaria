@@ -144,17 +144,13 @@ define gui.button_selected_image = Frame("gui/button_selected_background.png", 6
 ## image, and text describing the contents of the save slot. A save slot uses
 ## image files in gui/button, like the other kinds of buttons.
 
-## The save slot button.
-define gui.slot_button_width = 414
-define gui.slot_button_height = 309
-
 ## The width and height of thumbnails used by the save slots.
 define config.thumbnail_width = 384
 define config.thumbnail_height = 216
 
 ## The number of columns and rows in the grid of save slots.
 define gui.file_slot_cols = 3
-define gui.file_slot_rows = 2
+define gui.file_slot_rows = 30 # setting this to higher values will break the design of the vscrollbar thumb
 
 
 ## Positioning and Spacing #####################################################

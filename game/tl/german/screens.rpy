@@ -18,6 +18,9 @@
     old "Auto"
     new "Auto"
 
+    old "Quick"
+    new "Quick"
+
     # game/screens.rpy:253
     old "Save"
     new "Speichern"
@@ -133,11 +136,11 @@
 
     # game/screens.rpy:684
     old "Upload Sync"
-    new "Synchronisierung hochladen"
+    new "Sync hochladen"
 
     # game/screens.rpy:688
     old "Download Sync"
-    new "Synchronisierung herunterladen"
+    new "Sync herunterladen"
 
     # game/screens.rpy:748
     old "Display"

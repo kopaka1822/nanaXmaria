@@ -288,7 +288,7 @@ screen quick_menu():
                 textbutton _("Load") action ShowMenu("load")
                 textbutton _("History") action ShowMenu("history")
                 textbutton _("Settings") action ShowMenu("settings")
-                textbutton _("Menu") action ShowMenu("main_menu")
+                textbutton _("Menu") action MainMenu(confirm=True)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever

@@ -1,27 +1,34 @@
 # This file display the character sheet overlay for the active player, which should be stored in the "player" variable
 default show_character_sheet_overlay = False
 
+define gui.sheet_text_size = 26
+
 screen character_sheet_overlay():
     zorder 90
     if show_character_sheet_overlay:
         frame:
             style "gui_frame"
-            xpos 20
-            ypos 20
+            xpos 0
+            ypos 0
             xminimum 270
 
             vbox:
                 spacing 4
-                text _(player.get_name()) style "cs_header"
+
+                null height -40
+                text _(player.get_name()):
+                    style "cs_header"
+                    xalign 0.5
+                    size 35
 
                 for ability_handle in ABILITIES:
                     $ ability_is_hl = cs_is_ability_highlighted(player.get_name(), ability_handle)
-                    $ ability_label_color = "#ffff66" if ability_is_hl else "#dddddd"
-                    $ ability_value_color = "#ffff66" if ability_is_hl else "#ffffff"
-                    $ ability_bonus_color = "#ffff66" if ability_is_hl else "#aaaaaa"
+                    $ ability_label_color = gui.ability_highlight_color if ability_is_hl else gui.text_color
+                    $ ability_value_color = gui.ability_highlight_color if ability_is_hl else gui.text_color
+                    $ ability_bonus_color = gui.ability_highlight_color if ability_is_hl else gui.ability_bonus_color
 
                     hbox:
-                        spacing 14
+                        spacing 10
 
                         textbutton get_ability_short_display(ability_handle):
                             style "cs_label_button"
@@ -31,7 +38,7 @@ screen character_sheet_overlay():
                             tooltip get_ability_description(ability_handle)
 
                         text str(player.get_effective_ability_level(ability_handle)):
-                            style "cs_value"
+                            style "cs_ability_value"
                             color ability_value_color
 
                         textbutton "({:+d})".format(player.get_effective_ability_bonus(ability_handle)):
@@ -43,6 +50,7 @@ screen character_sheet_overlay():
                                 bonus=player.get_effective_ability_bonus(ability_handle),
                                 ability=get_ability_display(ability_handle)
                             )
+                    null height -10 # move entries closer together
 
                 python:
                     active_skills = [s for s in SKILLS if player.get_effective_skill_level(s) != 0]
@@ -52,8 +60,8 @@ screen character_sheet_overlay():
                     text _("Skills") style "cs_header"
                     for skill_handle in active_skills:
                         $ skill_is_hl = cs_is_skill_highlighted(player.get_name(), skill_handle)
-                        $ skill_label_color = "#ffff66" if skill_is_hl else "#dddddd"
-                        $ skill_value_color = "#ffff66" if skill_is_hl else "#ffffff"
+                        $ skill_label_color = gui.ability_highlight_color if skill_is_hl else gui.text_color
+                        $ skill_value_color = gui.ability_highlight_color if skill_is_hl else gui.text_color
 
                         hbox:
                             spacing 14
@@ -94,26 +102,29 @@ screen character_sheet_overlay():
 
                 text tooltip:
                     size 22
-                    color "#dddddd"
+                    color gui.text_color
 
 style cs_header:
-    size 28
-    color "#aaaaaa"
+    color gui.text_color
     bold True
 
 style cs_label:
-    size 28
-    color "#dddddd"
-    min_width 100
+    size gui.sheet_text_size
+    min_width 70
 
 style cs_value:
-    size 28
-    color "#ffffff"
+    size gui.sheet_text_size
+    min_width 30
     bold True
 
 style cs_bonus:
-    size 28
-    color "#aaaaaa"
+    size gui.sheet_text_size
+
+style cs_ability_value:
+    size gui.sheet_text_size
+    textalign 1.0
+    min_width 30
+    bold True
 
 style cs_label_button:
     background None

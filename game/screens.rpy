@@ -726,7 +726,12 @@ screen screen_tab_general():
 
         
 
-
+screen settings_headline(headline_text):
+    hbox:
+        spacing 20
+        text headline_text:
+            style "settings_section_heading"
+        add gui.separator ysize 8 yalign 0.63
 
 screen screen_tab_controls():
 
@@ -734,26 +739,13 @@ screen screen_tab_controls():
         spacing 18
 
         # only show mouse and keyboard if on a pc
-        if renpy.variant("pc"):
-            hbox:
-                spacing 20
-                text _("Mouse") style "settings_section_heading"
-                add gui.separator ysize 8 yalign 0.5
-
+        if renpy.variant("pc"):            
+            use settings_headline(_("Mouse"))
             use mouse_help
-
-            hbox:
-                spacing 20
-                text _("Keyboard") style "settings_section_heading"
-                add gui.separator ysize 8 yalign 0.5
-
+            use settings_headline(_("Keyboard"))
             use keyboard_help
 
-        hbox:
-            spacing 20
-            text _("Gamepad") style "settings_section_heading"
-            add gui.separator ysize 8 yalign 0.5
-
+        use settings_headline(_("Gamepad"))
         use gamepad_help
 
 
@@ -761,19 +753,32 @@ screen screen_tab_about():
 
     vbox:
         spacing 18
+        use settings_headline("Credits")
 
-        use settings_option_row(_("Game")):
-            text "[config.name!t]"
+        use settings_option_row("Director"):
+            text "Kopaka - {a=https://kopaka1822.itch.io/}itch.io{/a}"
 
-        use settings_option_row(_("Version")):
-            text "[config.version!t]"
+        use settings_option_row("Art"):
+            text "Kopaka and CoolTurtle"
 
-        if gui.about:
-            use settings_option_row(_("About")):
-                text "[gui.about!t]"
+        use settings_option_row("Music"):
+            text "Kevin MacLeod - {a=https://incompetech.com/}Incompetech{/a}"
 
-        use settings_option_row(_("License")):
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+        use settings_option_row("Sound"):
+            text "Kopaka"
+
+        use settings_headline("Testers")
+        text "Lacey"
+        text "Nomander"
+        text "Cerulion"
+        text "Gabriel"
+        # use settings_headline(_("Dice Roll, Ability and Skill System:"))
+
+        use settings_headline("Legal")
+
+        text "Powered by {a=https://www.live2d.com/en/}Live2D{/a} Cubism."
+        text "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at {a=https://www.dndbeyond.com/srd}https://www.dndbeyond.com/srd{/a}. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at {a=https://creativecommons.org/licenses/by/4.0/}https://creativecommons.org/licenses/by/4.0/ legalcode{/a}."
+        text "Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n[renpy.license!t]"
 
 
 style settings_tab_button is menu_button:

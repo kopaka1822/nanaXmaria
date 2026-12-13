@@ -79,7 +79,6 @@ default nana_sheet = CharacterSheet(
 )
 default player = maria_sheet # in the first run, the player is maria (This variable is used to display the character sheet)
 default time_loop_count = 1
-default frame_character = "maria"
 
 init python:
     # helper functions
@@ -140,7 +139,7 @@ label next_loop:
     # else continue with default maria start
 
 label start:
-    $ frame_character = "maria"
+    $ persistent.frame_character = "maria"
     $ player = maria_sheet
     #jump next_loop
 
@@ -1116,7 +1115,7 @@ label scene_nana_window_fix_second_spell:
     jump next_loop
 
 label nana_start:
-    $ frame_character = "nana"
+    $ persistent.frame_character = "nana"
     scene black
     call screen time_loop_popup()
     

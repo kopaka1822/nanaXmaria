@@ -94,10 +94,6 @@
     old "Version [config.version!t]\n"
     new "Version [config.version!t]\n"
 
-    # game/screens.rpy:568
-    old "Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]"
-    new "Erstellt mit {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]"
-
     # game/screens.rpy:604
     old "Page {}"
     new "Seite {}"
@@ -295,15 +291,15 @@
 
     # game/screens.rpy:1064
     old "Left Click"
-    new "Linksklick"
+    new "Links"
 
     # game/screens.rpy:1068
     old "Middle Click"
-    new "Mittelklick"
+    new "Mitte"
 
     # game/screens.rpy:1072
     old "Right Click"
-    new "Rechtsklick"
+    new "Rechts"
 
     # game/screens.rpy:1087
     old "Right Trigger\nA/Bottom Button"

@@ -17,7 +17,7 @@ define config.name = _("NanaMaria")
 
 ## The version of the game.
 
-define config.version = "1.0"
+define config.version = "0.1"
 
 ## A short name for the game used for executables and directories in the built
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,

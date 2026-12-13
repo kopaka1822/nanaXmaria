@@ -435,11 +435,12 @@ screen main_menu():
         add DynamicImage("gui/icon_filled_[persistent.frame_character].png") xalign 0.5 yalign 0.5
         add gui.separator xsize 800 ysize 8 yalign 0.5
 
-    # version on bottom right
+    # version on bottom right. build will increase by 1 for each day after 13.12.2026
+    $ version_text = "{}.{}".format(config.version, int((int(build.time) - 1797192360)/86400)) if build.time is not None else config.version
     vbox:
         xalign 0.92
         yalign 1.0
-        text "[config.version]":
+        text version_text:
             style "main_menu_text"
             properties gui.text_properties("version")
             xalign 0.5

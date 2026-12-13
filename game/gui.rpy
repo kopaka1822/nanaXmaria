@@ -11,6 +11,16 @@ init offset = -2
 init python:
     gui.init(1920, 1080)
 
+    # remove mouse wheel from rollback (its annoying in the browser)
+    config.keymap['rollback'] = ['any_K_PAGEUP', 'any_KP_PAGEUP', 'K_AC_BACK']
+    config.keymap['rollforward'] = ['any_K_PAGEDOWN', 'any_KP_PAGEDOWN']
+    # remove skip shortcut from ctrl key
+    config.keymap['skip'] = []
+    # remove skip toggle from TAB key
+    config.keymap['toggle_skip'] = []
+    # remove self voicing from V
+    config.keymap['self_voicing'] = []
+
 default persistent.frame_character = "maria"
 
 ## Enable checks for invalid or unstable properties in screens or transforms

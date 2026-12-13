@@ -209,7 +209,7 @@
 
     # game/screens.rpy:1013
     old "Enter"
-    new "Eingabetaste"
+    new "Enter"
 
     # game/screens.rpy:1014
     old "Advances dialogue and activates the interface."
@@ -301,14 +301,6 @@
     # game/screens.rpy:1072
     old "Right Click"
     new "Rechtsklick"
-
-    # game/screens.rpy:1076
-    old "Mouse Wheel Up"
-    new "Mausrad nach oben"
-
-    # game/screens.rpy:1080
-    old "Mouse Wheel Down"
-    new "Mausrad nach unten"
 
     # game/screens.rpy:1087
     old "Right Trigger\nA/Bottom Button"

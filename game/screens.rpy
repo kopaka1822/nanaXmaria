@@ -733,13 +733,27 @@ screen screen_tab_controls():
     vbox:
         spacing 18
 
-        text _("Keyboard") style "settings_section_heading"
-        use keyboard_help
+        # only show mouse and keyboard if on a pc
+        if renpy.variant("pc"):
+            hbox:
+                spacing 20
+                text _("Mouse") style "settings_section_heading"
+                add gui.separator ysize 8 yalign 0.5
 
-        text _("Mouse") style "settings_section_heading"
-        use mouse_help
+            use mouse_help
 
-        text _("Gamepad") style "settings_section_heading"
+            hbox:
+                spacing 20
+                text _("Keyboard") style "settings_section_heading"
+                add gui.separator ysize 8 yalign 0.5
+
+            use keyboard_help
+
+        hbox:
+            spacing 20
+            text _("Gamepad") style "settings_section_heading"
+            add gui.separator ysize 8 yalign 0.5
+
         use gamepad_help
 
 
@@ -769,7 +783,8 @@ style settings_tab_button is menu_button:
 style settings_tab_button_text is menu_button_text
 
 style settings_section_heading is gui_label_text:
-    size gui.label_text_size
+    size gui.label_text_size + 6
+    # bold True
     xalign 0.0
     textalign 0.0
 
@@ -1032,6 +1047,12 @@ style history_label_text:
 
 screen keyboard_help():
 
+    use settings_option_row("S"):
+        text _("Takes a screenshot.")
+
+    use settings_option_row("H"):
+        text _("Hides the user interface.")
+
     use settings_option_row(_("Enter")):
         text _("Advances dialogue and activates the interface.")
 
@@ -1044,26 +1065,11 @@ screen keyboard_help():
     use settings_option_row(_("Escape")):
         text _("Opens dialogue history.")
 
-    use settings_option_row(_("Ctrl")):
-        text _("Skips dialogue while held down.")
-
-    use settings_option_row(_("Tab")):
-        text _("Toggles dialogue skipping.")
-
     use settings_option_row(_("Page Up")):
         text _("Rolls back to earlier dialogue.")
 
     use settings_option_row(_("Page Down")):
         text _("Rolls forward to later dialogue.")
-
-    use settings_option_row("H"):
-        text _("Hides the user interface.")
-
-    use settings_option_row("S"):
-        text _("Takes a screenshot.")
-
-    use settings_option_row("V"):
-        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
 
     use settings_option_row("Shift+A"):
         text _("Opens the accessibility menu.")
@@ -1079,12 +1085,6 @@ screen mouse_help():
 
     use settings_option_row(_("Right Click")):
         text _("Opens dialogue history.")
-
-    use settings_option_row(_("Mouse Wheel Up")):
-        text _("Rolls back to earlier dialogue.")
-
-    use settings_option_row(_("Mouse Wheel Down")):
-        text _("Rolls forward to later dialogue.")
 
 
 screen gamepad_help():

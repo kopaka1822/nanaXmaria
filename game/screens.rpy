@@ -28,12 +28,12 @@ style gui_text:
 style button:
     properties gui.button_properties("button")
     background Frame("gui/button_bg.png", 65, 0)
-    selected_background Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    selected_background Frame(DynamicImage("gui/button_[persistent.frame_character]_fg.png"), 65, 0)
     foreground None
-    hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    hover_foreground Frame(DynamicImage("gui/button_[persistent.frame_character]_fg.png"), 65, 0)
     insensitive_foreground None
     selected_idle_foreground None
-    selected_hover_foreground Frame(DynamicImage("gui/button_[frame_character]_fg.png"), 65, 0)
+    selected_hover_foreground Frame(DynamicImage("gui/button_[persistent.frame_character]_fg.png"), 65, 0)
     selected_insensitive_foreground None
 
 style gui_button is button
@@ -98,7 +98,7 @@ define gui.character_frame = Frame(
     Composite(
         (300, 300),
         (0, 0), "gui/frame_background.png",
-        (0, 0), DynamicImage("gui/frame_[frame_character]_fg.png")
+        (0, 0), DynamicImage("gui/frame_[persistent.frame_character]_fg.png")
     ),
     45, 45
 )
@@ -372,13 +372,13 @@ screen main_menu():
 
     add Solid("#000000") # black bg
 
-    if frame_character == "nana":
+    if persistent.frame_character == "nana":
         add "images/stars.png"
         add "images/star_noise.png" at start_noise_transform
         add "images/moon.png" at menu_moon_transform
         add "nana_fly nana_fly_idle" at menu_nana_transform
     
-    # if frame_character == "maria":
+    # if persistent.frame_character == "maria":
     #     add "chapel_window idle" at chapel_window_left_pos
     #     add "chapel_window idle" at chapel_window_right_pos
 
@@ -431,7 +431,7 @@ screen main_menu():
         yalign 0.99
 
         add gui.separator xsize 800 ysize 8 yalign 0.5
-        add DynamicImage("gui/icon_filled_[frame_character].png") xalign 0.5 yalign 0.5
+        add DynamicImage("gui/icon_filled_[persistent.frame_character].png") xalign 0.5 yalign 0.5
         add gui.separator xsize 800 ysize 8 yalign 0.5
 
     # version on bottom right
@@ -568,7 +568,7 @@ screen settings_separator():
         xalign 0.5
         spacing 14
         null width -50
-        add DynamicImage("gui/icon_filled_[frame_character].png") yalign 0.5 xalign 0.0
+        add DynamicImage("gui/icon_filled_[persistent.frame_character].png") yalign 0.5 xalign 0.0
         add gui.separator xsize 1300 ysize 8 yalign 0.5
 
 define gui.settings_slider_width = 600

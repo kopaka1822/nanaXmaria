@@ -87,7 +87,7 @@ screen test_result_popup(skill_name, test_result, success, roll_value, roll_rati
                 yalign 0.99
 
                 add gui.separator xsize 80 ysize 8 yalign 0.5
-                add DynamicImage("gui/icon_filled_[frame_character].png") xalign 0.5 yalign 0.5 zoom 0.5
+                add DynamicImage("gui/icon_filled_[persistent.frame_character].png") xalign 0.5 yalign 0.5 zoom 0.5
                 add gui.separator xsize 80 ysize 8 yalign 0.5
 
             textbutton "[roll_ratio]":

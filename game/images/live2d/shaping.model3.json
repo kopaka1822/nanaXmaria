@@ -5,25 +5,7 @@
 		"Textures": [
 			"shaping.1024/texture_00.png"
 		],
-		"DisplayInfo": "shaping.cdi3.json",
-		"Expressions": [
-			{
-				"Name": "gather_on",
-				"File": "shaping_gather_on.exp3.json"
-			},
-			{
-				"Name": "hammer_on",
-				"File": "shaping_hammer_on.exp3.json"
-			},
-			{
-				"Name": "hammerrotate_on",
-				"File": "shaping_hammerrotate_on.exp3.json"
-			},
-			{
-				"Name": "flame_on",
-				"File": "shaping_flame_on.exp3.json"
-			}
-		]
+		"DisplayInfo": "shaping.cdi3.json"
 	},
 	"Groups": [
 		{
@@ -36,6 +18,5 @@
 			"Name": "LipSync",
 			"Ids": []
 		}
-	],
-	"HitAreas": []
+	]
 }

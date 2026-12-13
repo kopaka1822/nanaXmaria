@@ -1339,7 +1339,7 @@ translate german scene_nana_window_fix_second_spell_8139d09b:
 translate german scene_nana_window_fix_second_spell_7de2a311:
 
     # nana "I'm not saying you should be impressed. I'm just saying, you could be, if you wanted!"
-    nana "Also ich sag' jetzt, dass du beeindruckt sein musst. Aber du könntest es sein..."
+    nana "Also ich sag' jetzt nicht, dass du beeindruckt sein musst. Aber du könntest es sein..."
 
 # game/script.rpy:954
 translate german scene_nana_window_fix_second_spell_c1403aa9:

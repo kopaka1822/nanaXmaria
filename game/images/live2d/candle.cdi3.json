@@ -28,5 +28,10 @@
 		}
 	],
 	"ParameterGroups": [],
-	"Parts": []
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "Candle"
+		}
+	]
 }
